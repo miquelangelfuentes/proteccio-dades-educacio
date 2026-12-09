@@ -29,7 +29,7 @@ const fitxes = [
     "pas": "Distingiu categories especials de l’article 9, dades sobre condemnes o infraccions penals de l’article 10 i altres dades delicades. La situació econòmica o familiar pot requerir accés restringit encara que no sigui una categoria especial. Si una dada de salut és imprescindible, limiteu-la a la funció concreta de qui la rep.",
     "matisos": [
       "El diagnòstic d’un infant i una instrucció que revela una al·lèrgia són dades de salut. Compartir la instrucció amb qui atén l’infant i donar accés general a l’informe clínic tenen abasts diferents.",
-      "Per tractar categories especials cal una base de l’article 6 i una condició de l’article 9 de el RGPD. Una fotografia o una veu, pel sol fet de ser-ho, no són dades biomètriques de categoria especial. Ho poden ser quan es tracten tècnicament per identificar una persona de manera unívoca."
+      "Per tractar categories especials cal una base de l’article 6 i una condició de l’article 9 del RGPD. Una fotografia o una veu, pel sol fet de ser-ho, no són dades biomètriques de categoria especial. Ho poden ser quan es tracten tècnicament per identificar una persona de manera unívoca."
     ],
     "exemple": "El personal de menjador que ha d’actuar davant una reacció pot necessitar el protocol i la informació pertinent, amb un accés més limitat que el de qui gestiona l’expedient.",
     "paginaDecisio": 8,
@@ -68,7 +68,7 @@ const fitxes = [
     "inici": 16,
     "fi": 19,
     "nom": "Comunicacions, transferències i registre",
-    "resum": "Comunicar dades a un altre responsable i donar accés a un proveïdor encarregat són operacions diferents. Un accés des de fora de l’Espai Econòmic Europeu pot requerir les garanties de transferència de el RGPD.",
+    "resum": "Comunicar dades a un altre responsable i donar accés a un proveïdor encarregat són operacions diferents. Un accés des de fora de l’Espai Econòmic Europeu pot requerir les garanties de transferència del RGPD.",
     "pas": "Per a un servei al núvol, dibuixeu el recorregut de les dades des del centre fins a cada proveïdor i equip de suport. Si hi ha transferències internacionals, comproveu quin mecanisme del capítol V les empara. Una decisió d’adequació o les garanties de l’article 46 poden ser pertinents segons el cas.",
     "matisos": [
       "Abans de comunicar dades, identifiqueu qui les rep i per a què les vol. Quan el receptor actua per compte del responsable, comproveu si cal un contracte d’encàrrec. Si decideix una finalitat pròpia, cal analitzar la comunicació entre responsables.",
@@ -193,7 +193,7 @@ const fitxes = [
     "inici": 43,
     "fi": 48,
     "nom": "Enquestes, informació i recollida a l’aula",
-    "resum": "Una enquesta anònima queda fora de el RGPD si les persones no es poden reidentificar. Les respostes obertes, els identificadors de la plataforma i els grups petits poden revelar identitats.",
+    "resum": "Una enquesta anònima queda fora del RGPD si les persones no es poden reidentificar. Les respostes obertes, els identificadors de la plataforma i els grups petits poden revelar identitats.",
     "pas": "Si feu una enquesta, comproveu identificadors, preguntes obertes i combinacions de variables que puguin revelar identitats. Si necessiteu una foto a l’expedient, justifiqueu-ne l’ús intern i qui la pot veure. Per a usos opcionals, separeu el consentiment per finalitat i canal. Si un docent recull dades a l’aula, ha de seguir les instruccions i els canals del responsable.",
     "matisos": [
       "Una enquesta sense camp de nom pot continuar recollint dades personals si la plataforma registra l’usuari, l’adreça IP o altres identificadors. Les respostes obertes també poden identificar qui les ha escrit.",
@@ -236,7 +236,7 @@ const fitxes = [
     "inici": 49,
     "fi": 54,
     "nom": "Famílies que graven festes o reunions",
-    "resum": "La captació per a ús estrictament personal o familiar pot estar fora de el RGPD. La publicació oberta i la gravació de reunions requereixen valorar separadament el context i els drets de les persones.",
+    "resum": "La captació per a ús estrictament personal o familiar pot estar fora del RGPD. La publicació oberta i la gravació de reunions requereixen valorar separadament el context i els drets de les persones.",
     "pas": "Abans de respondre, distingiu si la persona que grava participa en la conversa i si l’arxiu quedarà en un ús privat, s’aportarà a un procediment o es difondrà. En actes escolars, feu saber amb antelació les pautes de captació i difusió. Apliqueu el mateix examen quan qui grava és un tercer o un altre alumne.",
     "matisos": [
       "Una gravació feta per una família dins d’un àmbit exclusivament personal o domèstic es valora diferent d’una publicació oberta. La presència d’altres infants i el canal de difusió canvien l’anàlisi.",
@@ -343,7 +343,7 @@ const fitxes = [
     "inici": 68,
     "fi": 72,
     "nom": "Plataformes, aplicacions i proveïdors",
-    "resum": "El responsable valora la necessitat, les garanties i les condicions del servei abans d’incorporar una plataforma. Si el proveïdor és encarregat, el tractament s’ha de regular pel que disposa l’article 28 de el RGPD.",
+    "resum": "El responsable valora la necessitat, les garanties i les condicions del servei abans d’incorporar una plataforma. Si el proveïdor és encarregat, el tractament s’ha de regular pel que disposa l’article 28 del RGPD.",
     "pas": "Abans de demanar al grup que hi faci una tasca, comproveu que el responsable ha aprovat l’eina per a aquell ús. Feu una proposta al centre si falta autorització. Incloeu comptes obligatoris, dades de registre, usos propis del proveïdor, configuració inicial i condicions de sortida. No pressuposeu que el consentiment és lliure si la plataforma és imprescindible per seguir l’activitat.",
     "matisos": [
       "Abans de l’alta, reviseu quines dades demana el servei, qui hi té accés, quins subencarregats utilitza i què passa amb les dades quan s’acaba el contracte. Comproveu des d’on hi poden accedir els equips de suport.",
@@ -433,7 +433,7 @@ const fitxes = [
     "pas": "Descriviu la funció concreta i les persones afectades abans de classificar el risc. Compareu els usos prohibits amb els d’alt risc i amb els de suport ordinari. Un detector de textos d’IA no és automàticament d’alt risc per aquesta sola funció. L’avaluació de l’aprenentatge, l’admissió o l’orientació poden requerir una anàlisi diferent segons l’article 6 i l’annex III.",
     "matisos": [
       "Descriviu què es vol fer amb l’eina, quines dades necessita i com afecta l’alumnat. Crear material genèric, orientar un itinerari i avaluar aprenentatges són usos amb riscos diferents.",
-      "Si el proveïdor actua com a encarregat, delimiteu els usos per contracte i comproveu que les dades no es reutilitzen per a finalitats pròpies com l’entrenament. Reviseu separadament l’AIPD de el RGPD i, quan pertoqui, l’avaluació de drets fonamentals del Reglament d’IA."
+      "Si el proveïdor actua com a encarregat, delimiteu els usos per contracte i comproveu que les dades no es reutilitzen per a finalitats pròpies com l’entrenament. Reviseu separadament l’AIPD del RGPD i, quan pertoqui, l’avaluació de drets fonamentals del Reglament d’IA."
     ],
     "exemple": "Una aprovació per generar exercicis genèrics no cobreix automàticament l’ús de la mateixa eina per valorar redaccions o elaborar perfils.",
     "paginaDecisio": 82,
@@ -448,7 +448,7 @@ const fitxes = [
     "inici": 85,
     "fi": 87,
     "nom": "Correcció, qualificacions i dades d’alumnat",
-    "resum": "Una eina que ajuda a redactar retorn i un sistema que decideix una qualificació tenen efectes diferents. Una decisió exclusivament automatitzada amb efectes jurídics o similars està subjecta a l’article 22 de el RGPD.",
+    "resum": "Una eina que ajuda a redactar retorn i un sistema que decideix una qualificació tenen efectes diferents. Una decisió exclusivament automatitzada amb efectes jurídics o similars està subjecta a l’article 22 del RGPD.",
     "pas": "Distingiu una plantilla que compara respostes tancades d’un sistema que interpreta una redacció. Segons la guia, l’ús d’IA per avaluar requereix autorització, avaluació d’impacte prèvia, informació i supervisió humana efectiva. La persona que revisa ha de poder entendre i canviar el resultat. Quitar el nom no anonimitza si el grup, el contingut o l’ordre de lliurament permeten identificar l’alumne.",
     "matisos": [
       "Treure el nom acostuma a deixar el treball identificable si es pot relacionar amb l’ordre de lliurament, un codi, la lletra, la veu o el relat d’una experiència personal. Feu servir exemples ficticis quan la finalitat ho permeti.",

@@ -80,8 +80,9 @@ function card(item) {
     const source = el("p", "", "guide-source");
     source.append(guide(item));
     if (item.apartats?.length) {
+      source.append(document.createElement("br"), el("strong", "Apartats de la guia íntegra (traducció no oficial):"));
       for (const [i, id] of item.apartats.entries()) {
-        source.append(document.createElement("br"), link(`Llegiu l’apartat ${i+1} a la guia íntegra`, `guia-original.html#apartat=${id}`));
+        source.append(document.createElement("br"), link(typeof titolsGuiaCa !== "undefined" ? (titolsGuiaCa[id] || `Apartat ${i+1}`) : `Apartat ${i+1}`, `guia-original.html#apartat=${id}`));
       }
     } else source.append(document.createElement("br"), link("Llegiu la guia íntegra al web", `guia-original.html#pagina-${item.paginaDecisio}`));
     if (item.paginaDecisio !== item.inici) {

@@ -3,10 +3,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - '.github/workflows/traduccio-guia.yml'
       - 'assets/guia-aepd-text.js'
 permissions:
-  contents: write
+  contents: read
 jobs:
   tradueix:
     runs-on: ubuntu-24.04
@@ -72,13 +71,13 @@ jobs:
               item['titol'] = next(it)
               for b in item['blocs']:
                   b[2] = next(it)
-          target = pathlib.Path('assets/guia-aepd-text-ca.js')
+          target = pathlib.Path('guia-aepd-text-ca-esborrany.js')
           target.write_text('/* Traducció automàtica no oficial amb Apertium, pendent de revisió lingüística i jurídica. */\nconst apartatsGuiaCa = ' + json.dumps(items,ensure_ascii=False,separators=(',',':')) + ';\n',encoding='utf-8')
           print(f'{len(items)} apartats i {len(strings)-len(items)} blocs de text.')
           PY
-      - name: Desa la traducció
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/guia-aepd-text-ca.js
-          git diff --cached --quiet || (git commit -m "Genera la traducció catalana no oficial de l’AEPD" && git pull --rebase && git push)
+      - name: Desa l'esborrany sense sobreescriure la traducció revisada
+        uses: actions/upload-artifact@v4
+        with:
+          name: guia-aepd-text-ca-esborrany
+          path: guia-aepd-text-ca-esborrany.js
+          if-no-files-found: error

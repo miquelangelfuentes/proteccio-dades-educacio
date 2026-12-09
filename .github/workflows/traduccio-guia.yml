@@ -15,7 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y apertium-spa-cat
+          sudo apt-get install -y apertium-spa-cat cg3
+          apertium -l
+          printf 'La protección de datos personales.\n' | apertium -u spa-cat
       - name: Traducció i verificació estructural
         run: |
           python3 - <<'PY'
@@ -33,12 +35,26 @@ jobs:
           sep = '98765432109876543210'
           assert not any(sep in p for _,_,p in slots)
           def translate(s):
-              return subprocess.run(['apertium','-u','-f','txt','spa-cat'],input=s,text=True,capture_output=True,check=True).stdout
-          merged = translate(('\n'+sep+'\n').join(p for _,_,p in slots))
-          values = merged.split(sep)
-          if len(values) != len(slots) or not all(v.strip() for v in values):
-              print('Traducció individual per conservar els blocs')
-              values = [translate(p) for _,_,p in slots]
+              import tempfile
+              with tempfile.TemporaryDirectory() as tmp:
+                  inp = pathlib.Path(tmp)/'entrada.txt'
+                  out = pathlib.Path(tmp)/'sortida.txt'
+                  inp.write_text(s+'\n',encoding='utf-8')
+                  result = subprocess.run(['apertium','-u','spa-cat',str(inp),str(out)],text=True,capture_output=True)
+                  if result.returncode:
+                      raise RuntimeError(f'Apertium: {result.returncode} {result.stderr[:1000]}')
+                  return out.read_text(encoding='utf-8')
+          values = []
+          for i in range(0,len(slots),16):
+              chunk = [p for _,_,p in slots[i:i+16]]
+              try:
+                  merged = translate(('\n'+sep+'\n').join(chunk))
+                  batch = merged.split(sep)
+                  if len(batch) != len(chunk) or not all(v.strip() for v in batch):
+                      raise ValueError('Segmentació incorrecta')
+              except (ValueError,RuntimeError):
+                  batch = [translate(p) for p in chunk]
+              values.extend(batch)
           for (i,j,p), value in zip(slots,values,strict=True):
               parts[i][j] = re.match(r'\s*',p).group() + value.strip() + re.search(r'\s*$',p).group()
           translated = [''.join(row).strip() for row in parts]

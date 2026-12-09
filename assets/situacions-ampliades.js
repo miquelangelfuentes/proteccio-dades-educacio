@@ -165,7 +165,7 @@ const situacionsAmpliades = [
     "IMG-04",
     "L’alumnat lliura vídeos per avaluar l’expressió oral",
     "Un docent d’idiomes proposa enregistrar una tasca avaluable i conservar els vídeos fins a tancar l’avaluació.",
-    "Informeu de la finalitat, utilitzeu el canal aprovat i limiteu els accessos i la conservació.",
+    "Comproveu l’aprovació prèvia del responsable i les instruccions del centre. Informeu l’alumnat i les famílies, utilitzeu el canal aprovat i limiteu els accessos i la conservació.",
     "L’enregistrament necessari per avaluar i una publicació posterior dels vídeos tenen finalitats diferents."
   ],
   [
@@ -517,7 +517,7 @@ const situacionsAmpliades = [
     "IA-07",
     "Una eina proposa la nota de cada redacció",
     "El docent vol importar automàticament les qualificacions que genera el sistema.",
-    "Atureu aquest desplegament fins que s’hagin comprovat l’autorització, l’avaluació d’impacte, la informació a les famílies i la supervisió humana.",
+    "Atureu aquest desplegament fins que s’hagin comprovat l’autorització, l’avaluació d’impacte, la informació a l’alumnat i les famílies i la supervisió humana.",
     "El docent ha de poder revisar i corregir la proposta; cal valorar si és aplicable l’article 22 del RGPD."
   ],
   [

@@ -1,0 +1,27 @@
+# Protecció de dades en l’àmbit educatiu
+
+Catàleg en català a partir de la *Guía sobre protección de datos personales en el ámbito educativo*, publicada per l’AEPD el novembre de 2026. Conté 30 fitxes, 6 casos ficticis i un glossari de 12 termes. La pàgina de correspondències recull fonts i procediments aplicables a Catalunya.
+
+## Obriu i modifiqueu el catàleg
+
+Obriu `index.html` localment. També podeu executar `python3 -m http.server 8000` i obrir <http://localhost:8000>. A GitHub Pages, seleccioneu **Deploy from a branch**, la branca `main` i l’arrel `/ (root)`.
+
+- `assets/fitxes.js` conté els textos, les categories i les pàgines impreses de la font.
+- `assets/situacions.js` conté els exemples ficticis i el glossari.
+- `app.js` implementa la cerca, els filtres i els enllaços directes.
+- `correspondencies.html` recull les fonts catalanes i el marc normatiu.
+- `style.css` defineix el disseny i carrega la tipografia Inter localment.
+
+## Decisions d’adaptació
+
+S’han organitzat els capítols i annexos per decisions que poden sorgir als centres. Cada fitxa enllaça a la pàgina corresponent de la guia oficial. L’AEPD numera l’interior del document a partir de la pàgina que segueix la portada. L’URL del PDF compta la portada.
+
+El catàleg conté una síntesi pròpia i enllaça a la guia original de l’AEPD. Els casos són ficticis. Les fonts catalanes es mantenen en una pàgina específica per facilitar la consulta al responsable i al DPD. La síntesi està pendent de validació jurídica humana.
+
+La cerca i els filtres s’executen al navegador. No s’incorporen comptes, emmagatzematge de cerques, enviament de dades ni analítica. La tipografia és local. Els enllaços a les fonts externes s’activen quan la persona lectora els segueix.
+
+## Autoria i llicències
+
+Font principal: [guia original de l’AEPD, novembre de 2026](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf). Síntesi i codi preparats per a Miquel Àngel Fuentes sota [MIT](LICENSE.txt). Inter, de Rasmus Andersson, sota [SIL OFL 1.1](fonts/OFL.txt).
+
+S’ha utilitzat IA per redactar la síntesi i implementar el web. S’han contrastat els apartats amb la guia i s’han consultat fonts oficials catalanes.

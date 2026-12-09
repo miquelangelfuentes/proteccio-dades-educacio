@@ -1,0 +1,137 @@
+"use strict";
+
+const temes = {
+  base: ["Conceptes i principis", "#175089"], seguretat: ["Seguretat i bretxes", "#8a4528"],
+  recollida: ["Recollida de dades", "#165a43"], imatge: ["Imatges i gravacions", "#703b78"],
+  acces: ["Publicació i accés", "#175089"], digital: ["Entorns digitals", "#165a43"],
+  ia: ["Intel·ligència artificial", "#703b78"], comunitat: ["AFA i personal", "#65521e"], drets: ["Drets de les persones", "#8e3655"],
+};
+const get = id => document.getElementById(id);
+const query = get("query");
+const theme = get("theme");
+const views = get("views");
+const form = get("filters");
+const results = get("entries");
+const normalize = text => String(text).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+const byId = new Map(fitxes.map(item => [item.id, item]));
+const prefixes = {fitxes: ["fitxa", "fitxes"], casos: ["cas pràctic", "casos pràctics"], glossari: ["terme", "termes"]};
+const rows = {
+  fitxes,
+  casos: situacions.map(([id, related, nom, resum, pas]) => ({id, related, nom, resum, pas, tema: byId.get(related).tema})),
+  glossari: termes.map(([nom, resum, related]) => ({nom, resum, related, tema: byId.get(related).tema})),
+};
+let view = "fitxes";
+
+function el(tag, text = "", className = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function link(text, href) {
+  const anchor = el("a", text);
+  anchor.href = href;
+  return anchor;
+}
+
+function guide(item) {
+  const range = item.inici === item.fi ? `p. ${item.inici}` : `p. ${item.inici}–${item.fi}`;
+  // El PDF oficial conté una portada sense numerar abans de la pàgina impresa 1.
+  const a = link(`Guia AEPD - ${item.cap}, ${range} (PDF en castellà)`,
+    `https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf#page=${item.inici + 1}`);
+  a.hreflang = "es";
+  return a;
+}
+
+function card(item) {
+  const entry = el("details", "", "entry");
+  entry.id = item.id;
+  entry.style.setProperty("--accent", temes[item.tema][1]);
+  const summary = el("summary");
+  summary.append(el("span", item.nom, "entry-title"));
+  const metadata = el("span", "", "entry-meta");
+  metadata.append(el("span", temes[item.tema][0]), el("span", item.id));
+  summary.append(metadata);
+  const body = el("div", "", "entry-body");
+  body.append(el("p", item.resum), el("p", item.pas));
+  if (item.related) {
+    const source = byId.get(item.related);
+    body.append(link(`Consulteu ${source.id} - ${source.nom}`, `#fitxa=${source.id}`));
+  } else {
+    const references = el("ul", "", "references");
+    for (const a of [guide(item), link("Correspondències a Catalunya", `correspondencies.html#${item.tema}`),
+      link(`Enllaç directe a ${item.id}`, `#fitxa=${item.id}`)]) {
+      const row = el("li");
+      row.append(a);
+      references.append(row);
+    }
+    body.append(references);
+  }
+  entry.append(summary, body);
+  return entry;
+}
+
+function render() {
+  const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+  const shown = rows[view].filter(item => {
+    const index = normalize([item.nom, item.resum, item.id, item.related, item.pas, temes[item.tema][0]].join(" "));
+    return (!theme.value || theme.value === item.tema) && words.every(word => index.includes(word));
+  });
+  const label = prefixes[view][Number(shown.length !== 1)];
+  get("status").textContent = shown.length ? `${shown.length} ${label}` : "Cap resultat. Proveu una altra cerca o esborreu els filtres.";
+  if (view === "glossari") {
+    const list = el("dl", "", "glossary");
+    const sort = new Intl.Collator("ca");
+    for (const item of shown.sort((a, b) => sort.compare(a.nom, b.nom))) {
+      const description = el("dd", item.resum + " ");
+      description.append(link(item.related, `#fitxa=${item.related}`));
+      list.append(el("dt", item.nom), description);
+    }
+    results.replaceChildren(list);
+  } else {
+    results.replaceChildren(...shown.map(card));
+  }
+}
+
+function reset() {
+  query.value = "";
+  theme.value = "";
+}
+
+function navigate() {
+  const id = /^#fitxa=([A-Z]+-\d\d)$/.exec(location.hash)?.[1];
+  if (!id) return;
+  const targetView = id.startsWith("CAS-") ? "casos" : "fitxes";
+  if (!rows[targetView].some(item => item.id === id)) return;
+  view = targetView;
+  views.querySelector(`[value="${view}"]`).checked = true;
+  reset();
+  render();
+  const entry = get(id);
+  entry.open = true;
+  entry.querySelector("summary").focus();
+}
+
+function refresh() {
+  if (location.hash.startsWith("#fitxa=")) history.replaceState(null, "", "#cataleg");
+  render();
+}
+
+theme.add(new Option("Tots els temes", ""));
+for (const [id, [label]] of Object.entries(temes)) theme.add(new Option(label, id));
+form.addEventListener("input", refresh);
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("reset", event => {
+  event.preventDefault();
+  reset();
+  refresh();
+  query.focus();
+});
+views.addEventListener("change", event => {
+  view = event.target.value;
+  refresh();
+});
+window.addEventListener("hashchange", navigate);
+render();
+navigate();

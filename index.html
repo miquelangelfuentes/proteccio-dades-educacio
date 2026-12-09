@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fitxes en català sobre protecció de dades en centres educatius, amb casos i fonts oficials.">
+  <title>Protecció de dades en l’àmbit educatiu</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/fitxes.js"></script>
+  <script defer src="assets/situacions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contingut">Aneu al contingut</a>
+  <header class="masthead"><div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span> Catàleg docent</a>
+    <nav aria-label="Navegació principal">
+      <a href="#cataleg">Catàleg</a>
+      <a href="correspondencies.html">Correspondències a Catalunya</a>
+      <a href="#credits">Fonts i crèdits</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="contingut" tabindex="-1">
+    <section class="intro" aria-labelledby="titular">
+      <h1 id="titular">Protecció de dades en l’àmbit educatiu</h1>
+      <p>Consulteu la guia de l’AEPD de novembre de 2026 per temes i situacions de centre, amb fonts i procediments de referència per a Catalunya.</p>
+    </section>
+    <section id="cataleg" aria-labelledby="cataleg-titol">
+      <h2 id="cataleg-titol" class="sr-only">Catàleg</h2>
+      <fieldset id="views" class="views">
+        <legend class="sr-only">Tipus de recurs</legend>
+        <label><input type="radio" name="vista" value="fitxes" checked><span>Fitxes</span></label>
+        <label><input type="radio" name="vista" value="casos"><span>Casos pràctics</span></label>
+        <label><input type="radio" name="vista" value="glossari"><span>Glossari</span></label>
+      </fieldset>
+      <div class="library">
+        <aside aria-labelledby="filtres-titol">
+          <h3 id="filtres-titol">Filtres</h3>
+          <form id="filters" role="search" aria-label="Cerca de recursos">
+            <div id="field-query" class="filter-field">
+              <label for="query">Cerca per mot, tema o codi</label>
+              <input id="query" type="search" placeholder="p. ex., consentiment" autocomplete="off">
+            </div>
+            <div id="field-theme" class="filter-field">
+              <label for="theme">Tema</label><select id="theme"></select>
+            </div>
+            <button type="reset">Esborreu els filtres</button>
+          </form>
+        </aside>
+        <div class="results">
+          <p role="status" id="status"></p>
+          <div id="entries"></div>
+        </div>
+      </div>
+      <noscript><p>Activeu el JavaScript per consultar el catàleg. També podeu consultar la guia original a les fonts.</p></noscript>
+    </section>
+    <section class="reading" id="credits" aria-labelledby="credits-titol">
+      <h2 id="credits-titol">Fonts i crèdits</h2>
+      <p>Síntesi temàtica en català de la <cite lang="es">Guía sobre protección de datos personales en el ámbito educativo</cite> de l’Agència Espanyola de Protecció de Dades, novembre de 2026. Cada fitxa remet a l’apartat i a la pàgina corresponents. Els casos del catàleg són exemples ficticis.</p>
+      <p>Per a decisions sobre tractaments concrets, consulteu la direcció i el delegat o delegada de protecció de dades que correspongui.</p>
+      <ul>
+        <li><a href="https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf" hreflang="es">Guia original de l’AEPD (PDF en castellà)</a></li>
+        <li><a href="correspondencies.html">Referències oficials per a Catalunya i marc normatiu</a></li>
+        <li><a href="LICENSE.txt">Codi i síntesi pròpia sota llicència MIT</a>. <a href="fonts/OFL.txt">Inter, de Rasmus Andersson, sota SIL OFL 1.1</a>.</li>
+      </ul>
+      <h3>Ús d’IA i revisió</h3>
+      <p>S’ha fet servir IA per redactar la síntesi i implementar el web. S’han contrastat els apartats amb la guia i s’han consultat fonts oficials catalanes. La síntesi està pendent de validació jurídica humana.</p>
+      <h3>Privadesa</h3>
+      <p>La cerca i els filtres funcionen al navegador. El catàleg no incorpora comptes, formularis d’enviament ni analítica. Les fonts externes s’obren quan se segueix un enllaç.</p>
+    </section>
+  </main>
+  <footer><div class="wrap footer">Protecció de dades en l’àmbit educatiu <a href="#contingut">Torneu a dalt ↑</a></div></footer>
+</body>
+</html>

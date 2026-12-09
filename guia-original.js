@@ -77,9 +77,11 @@ function appendWithNotes(node, value) {
   }
 }
 const caById = new Map(typeof apartatsGuiaCa !== "undefined" ? apartatsGuiaCa.map(item => [item.id, item]) : []);
-const hasCatalan = caById.size === originalById.size && apartatsGuia.every(item => {
+const reviewedTitles = typeof titolsGuiaCa === "object" ? titolsGuiaCa : {};
+const hasCatalan = typeof guiaCatalanaRevisio !== "undefined" && guiaCatalanaRevisio === "2026-12-09-r3" &&
+  caById.size === originalById.size && apartatsGuia.every(item => {
   const ca = caById.get(item.id);
-  return ca && ca.tema === item.tema && ca.pagina === item.pagina && ca.blocs.length === item.blocs.length &&
+  return ca && typeof reviewedTitles[item.id] === "string" && reviewedTitles[item.id].trim() && ca.tema === item.tema && ca.pagina === item.pagina && ca.blocs.length === item.blocs.length &&
     ca.blocs.every((block, i) => block[0] === item.blocs[i][0] && block[1] === item.blocs[i][1] && block[2].trim());
 });
 const language = get("guia-llengua");
@@ -96,7 +98,7 @@ function makeEntries() {
     const titol = item.id === "seguretat-7"
       ? (useCa ? "Compliment de l’Esquema Nacional de Seguretat (ENS) per part de les administracions i els centres educatius" :
         "Cumplimiento por las Administraciones y los centros educativos del Esquema Nacional de Seguridad (ENS).")
-      : item.id === "seguretat-10" && !useCa ? item.titol.replace(/personas5\?/u, "personas?") : item.titol;
+      : useCa ? reviewedTitles[item.id] : item.id === "seguretat-10" ? item.titol.replace(/personas5\?/u, "personas?") : item.titol;
     return {
       ...item, titol, lang: useCa ? "ca" : "es", original,
       end: Math.max(item.pagina, ...item.blocs.map(([page]) => page)),

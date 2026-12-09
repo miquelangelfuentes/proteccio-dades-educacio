@@ -29,7 +29,7 @@ const synonyms = {
 function normalize(text) {
   return text.replace(/-\s*\n\s*(?=\p{L})/gu, "")
     .normalize("NFD").replace(/\p{Diacritic}/gu, "")
-    .toLowerCase().replace(/\s+/gu, " ").trim();
+    .toLowerCase().replace(/[’‘]/gu, "\'").replace(/\s+/gu, " ").trim();
 }
 
 function element(tag, value = "", className = "") {

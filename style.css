@@ -153,3 +153,6 @@ h1 { font-size: clamp(2.15rem, 5.2vw, 4.4rem); letter-spacing: -.045em; overflow
 .correspondence-pairs dt { background: var(--tint); padding: .45rem .65rem; }
 .correspondence-pairs dd { padding-inline: .65rem; }
 @media (max-width: 720px) { .library { gap: .4rem; } .library aside { border-inline-end: 0; padding-inline-end: 0; } }
+
+.guide-source { border-inline-start: 3px solid var(--forest); background: var(--tint); padding: .6rem .8rem; }
+.guide-source a { font-weight: 680; }

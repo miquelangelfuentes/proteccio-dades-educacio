@@ -59,8 +59,11 @@ function card(item) {
     const source = byId.get(item.related);
     body.append(link(`Consulteu ${source.id} - ${source.nom}`, `#fitxa=${source.id}`));
   } else {
+    const source = el("p", "", "guide-source");
+    source.append(guide(item));
+    body.append(source);
     const references = el("ul", "", "references");
-    for (const a of [guide(item), link("Correspondències a Catalunya", `correspondencies.html#${item.tema}`),
+    for (const a of [link("Correspondències a Catalunya", `correspondencies.html#${item.tema}`),
       link(`Enllaç directe a ${item.id}`, `#fitxa=${item.id}`)]) {
       const row = el("li");
       row.append(a);

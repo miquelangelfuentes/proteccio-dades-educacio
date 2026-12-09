@@ -173,8 +173,16 @@ h1 { font-size: clamp(2.15rem, 5.2vw, 4.4rem); letter-spacing: -.045em; overflow
 .guide-form { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
 .guide-form .filter-field { flex: 1 1 17rem; }
 .guide-form button { margin-top: 0; }
-.guide-results { max-height: 18rem; overflow: auto; padding-inline-start: 1.4rem; }
-.guide-controls { gap: .65rem 1rem; }
-.guide-page { border: 1px solid var(--line); background: white; padding: clamp(.85rem, 3vw, 1.5rem); }
-.guide-page h3 { margin-top: 0; }
-.guide-page pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; max-width: 76ch; }
+.guide-form .guide-theme-field { flex-basis: 12rem; }
+.guide-entry > summary { padding-block: .85rem; }
+.guide-tag, .guide-range { display: inline-block; font-size: var(--sm); color: var(--muted); margin: .35rem .7rem 0 0; }
+.guide-tag { background: var(--tint); padding: .08rem .4rem; border-radius: 2px; font-weight: 650; }
+.guide-excerpt { display: block; color: var(--muted); font-size: var(--sm); margin-top: .35rem; max-width: 67ch; }
+.guide-answer p, .guide-answer li { max-width: 72ch; }
+.guide-answer ul { margin-block: .5rem 1rem; }
+
+.guide-chapters > summary { cursor: pointer; font-size: var(--heading); font-weight: 690; margin: .75rem 0; }
+.guide-entry[data-topic="imatge"], .guide-entry[data-topic="acces"] { --accent: #784123; }
+.guide-entry[data-topic="digital"], .guide-entry[data-topic="ia"] { --accent: #514578; }
+.guide-entry[data-topic="drets"], .guide-entry[data-topic="comunitat"] { --accent: #28624d; }
+.guide-tag { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, white); }

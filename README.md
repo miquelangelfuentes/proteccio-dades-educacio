@@ -28,4 +28,4 @@ S’ha utilitzat IA per redactar la síntesi i implementar el web. S’han contr
 
 ## Guia íntegra de l’AEPD
 
-`guia-original.html` permet consultar l’edició de novembre de 2026. El PDF a `assets/` conserva els bytes del document original. `assets/guia-aepd-text.js` conté el text extret per pàgina amb `pdftotext -layout` per oferir cerca local. L’índex remet als complements pertinents de l’APDCAT, disponibles a la pàgina de correspondències. Origen de les dades: Agència Espanyola de Protecció de Dades. [Condicions de reutilització](https://www.aepd.es/la-agencia/datos-abiertos).
+`guia-original.html` permet consultar l’edició de novembre de 2026. El PDF a `assets/` conserva els bytes del document original. `assets/guia-aepd-text.js` conté el text substantiu de la guia amb referències de pàgina i un índex temàtic per cercar en local. El lector omet la portada, l’índex imprès i la presentació institucional, disponibles al PDF. L’índex remet als complements pertinents de l’APDCAT, disponibles a la pàgina de correspondències. Origen de les dades: Agència Espanyola de Protecció de Dades. [Condicions de reutilització](https://www.aepd.es/la-agencia/datos-abiertos).

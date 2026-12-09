@@ -22,14 +22,14 @@
   <main class="wrap" id="contingut" tabindex="-1">
     <section class="intro" aria-labelledby="titular">
       <h1 class="correspondences-title" id="titular">Guia íntegra de l’AEPD</h1>
-      <p>Consulteu l’edició de novembre de 2026 en castellà. Podeu cercar al text de les 105 pàgines del PDF, inclosa la portada. El document conserva les taules, les imatges i els enllaços originals.</p>
+      <p>Trobeu una pregunta, trieu un tema o obriu un capítol. El text de consulta és en castellà i enllaça al PDF original i als complements per a Catalunya.</p>
       <p><a href="assets/guia-proteccion-datos-ambito-educativo.pdf" hreflang="es">Obriu el PDF complet</a> - <a href="https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf" hreflang="es">Consulteu l’original al web de l’AEPD</a></p>
     </section>
     <div class="library guide-layout">
       <aside aria-labelledby="index-guia">
-        <h2 id="index-guia">Índex de lectura</h2>
+        <details class="guide-chapters">
+          <summary id="index-guia">Capítols i annexos</summary>
         <ol class="guide-index">
-          <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=1" data-page="0" data-context="">Portada, índex i presentació</a></li>
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=7" data-page="6" data-context="">I. Introducció</a></li>
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=8" data-page="7" data-context="base">II. Conceptes bàsics</a></li>
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=21" data-page="20" data-context="base,recollida">III. Principis del tractament</a></li>
@@ -38,7 +38,7 @@
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=50" data-page="49" data-context="imatge">VI. Imatges i gravacions</a></li>
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=59" data-page="58" data-context="acces">VII. Publicació, accés i comunicació</a></li>
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=69" data-page="68" data-context="plataformes">VIII. Entorns digitals</a></li>
-          <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=83" data-page="82" data-context="plataformes,aidf">VIII. Intel·ligència artificial</a></li>
+          <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=83" data-page="82" data-context="plataformes,aidf">Intel·ligència artificial (capítol VIII)</a></li>
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=91" data-page="90" data-context="comunitat">IX. Associacions de famílies</a></li>
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=92" data-page="91" data-context="drets">X. Drets de les persones</a></li>
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=96" data-page="95" data-context="comunitat">XI. Personal del centre</a></li>
@@ -46,34 +46,29 @@
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=102" data-page="101" data-context="fonts-apdcat">Annex II. Recursos de privadesa i seguretat</a></li>
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=104" data-page="103" data-context="normes">Annex III. Marc normatiu</a></li>
         </ol>
+        </details>
       </aside>
       <section class="results" aria-labelledby="guia-lector">
-        <h2 id="guia-lector">Cerca i lectura per pàgina</h2>
+        <h2 id="guia-lector">Cerqueu a la guia</h2>
         <form id="guia-cerca" class="guide-form" role="search" aria-label="Cerca a la guia de l’AEPD">
           <div class="filter-field">
-            <label for="guia-query">Paraula o expressió del text en castellà</label>
-            <input id="guia-query" type="search" placeholder="p. ex., tutoría, videovigilancia" autocomplete="off">
+            <label for="guia-query">Paraula o expressió</label>
+            <input id="guia-query" type="search" placeholder="p. ex., bretxa, calificaciones" autocomplete="off">
           </div>
-          <button type="reset">Esborreu la cerca</button>
+          <div class="filter-field guide-theme-field">
+            <label for="guia-tema">Tema</label>
+            <select id="guia-tema"><option value="">Tots els temes</option></select>
+          </div>
+          <button type="reset">Esborreu els filtres</button>
         </form>
         <p id="guia-status" role="status"></p>
-        <ul id="guia-results" class="guide-results" hidden></ul>
-        <article class="guide-page" aria-labelledby="pagina-titol">
-          <h3 id="pagina-titol" tabindex="-1"></h3>
-          <nav class="guide-controls" aria-label="Paginació de la guia">
-            <a id="guia-anterior">Pàgina anterior</a>
-            <a id="guia-seguent">Pàgina següent</a>
-          </nav>
-          <p><a id="guia-pdf" hreflang="es">Vegeu la pàgina al PDF amb la maquetació original</a></p>
-          <pre id="guia-text" lang="es"></pre>
-        </article>
-        <p id="guia-cat"></p>
+        <div id="guia-results"></div>
         <noscript><p>El PDF complet i els enllaços de l’índex es poden obrir des d’aquesta pàgina. Per cercar i llegir el text al web, activeu el JavaScript.</p></noscript>
       </section>
     </div>
     <section class="reading" aria-labelledby="font-guia">
       <h2 id="font-guia">Font</h2>
-      <p>Origen de les dades: Agència Espanyola de Protecció de Dades, <cite lang="es">Guía sobre protección de datos personales en el ámbito educativo</cite>, novembre de 2026. El text de lectura és una extracció del PDF, que es conserva íntegre. Les fitxes i els complements catalans són material del catàleg.</p>
+      <p>Origen de les dades: Agència Espanyola de Protecció de Dades, <cite lang="es">Guía sobre protección de datos personales en el ámbito educativo</cite>, novembre de 2026. La lectura web agrupa el text per apartats. El PDF íntegre inclou la portada, l’índex i la presentació institucional. Els complements catalans es poden consultar a les correspondències.</p>
       <p><a href="https://www.aepd.es/la-agencia/datos-abiertos">Condicions de reutilització de l’AEPD</a></p>
     </section>
   </main>

@@ -1,12 +1,12 @@
 # Protecció de dades en l’àmbit educatiu
 
-Catàleg en català a partir de la *Guía sobre protección de datos personales en el ámbito educativo*, publicada per l’AEPD el novembre de 2026. Conté 112 fitxes (30 de síntesi inicial i 82 consultes específiques), 30 casos pràctics ficticis i un glossari de 12 termes. Totes les fitxes tenen un exemple fictici i enllaços a apartats de la guia íntegra. La pàgina de correspondències recull fonts i procediments aplicables a Catalunya.
+Catàleg en català a partir de la *Guía sobre protección de datos personales en el ámbito educativo*, publicada per l’AEPD el novembre de 2026. El catàleg conté 112 fitxes de consulta amb exemples ficticis i enllaços als apartats de la guia íntegra. També hi ha 30 casos pràctics ficticis i un glossari de 12 termes. La pàgina de correspondències recull fonts i procediments aplicables a Catalunya.
 
 ## Obriu i modifiqueu el catàleg
 
 Obriu `index.html` localment. També podeu executar `python3 -m http.server 8000` i obrir <http://localhost:8000>. A GitHub Pages, seleccioneu **Deploy from a branch**, la branca `main` i l’arrel `/ (root)`.
 
-- `assets/fitxes.js` conté les 30 fitxes inicials i `assets/fitxes-ampliades.js` les 82 noves, amb referències als apartats i pàgines de la font.
+- `assets/fitxes.js` i `assets/fitxes-ampliades.js` contenen les fitxes de consulta i les referències als apartats i pàgines de la guia.
 - `assets/situacions.js` conté els exemples ficticis i el glossari.
 - `app.js` implementa la cerca, els filtres i els enllaços directes.
 - `correspondencies.html` recull les fonts catalanes i el marc normatiu.
@@ -14,7 +14,7 @@ Obriu `index.html` localment. També podeu executar `python3 -m http.server 8000
 
 ## Decisions d’adaptació
 
-S’han organitzat els capítols i annexos per decisions que poden sorgir als centres. Cada fitxa enllaça a la pàgina corresponent de la guia oficial. L’AEPD numera l’interior del document a partir de la pàgina que segueix la portada. L’URL del PDF compta la portada.
+Les fitxes s’organitzen per temes i consultes que poden sorgir als centres. Cada fitxa enllaça a la pàgina corresponent de la guia oficial. L’AEPD numera l’interior del document a partir de la pàgina que segueix la portada. L’URL del PDF compta la portada.
 
 El catàleg conté una síntesi pròpia i enllaça a la guia original de l’AEPD. Els casos són ficticis. Les fonts catalanes es mantenen en una pàgina específica per facilitar la consulta al responsable i al DPD. La síntesi està pendent de validació jurídica humana.
 
@@ -30,4 +30,4 @@ S’ha utilitzat IA per redactar la síntesi i implementar el web. S’han contr
 
 `guia-original.html` permet consultar l’edició de novembre de 2026. El PDF a `assets/` conserva els bytes del document original. `assets/guia-aepd-text.js` conté el text substantiu de la guia amb referències de pàgina i un índex temàtic per cercar en local. El lector omet la portada, l’índex imprès i la presentació institucional, disponibles al PDF. L’índex remet als complements pertinents de l’APDCAT, disponibles a la pàgina de correspondències. Origen de les dades: Agència Espanyola de Protecció de Dades. [Condicions de reutilització](https://www.aepd.es/la-agencia/datos-abiertos).
 
-La versió catalana publicada (revisió 2026-12-09-r4) es carrega des de `assets/guia-aepd-ca-revisada.js`; els títols es llegeixen sempre de `assets/guia-aepd-titols-ca.js`, revisats manualment. El fitxer `assets/guia-aepd-text-ca.js` és una còpia anterior conservada per compatibilitat, no la font que utilitza el lector actual. Les actualitzacions automàtiques generen un esborrany separat i no sobreescriuen el corpus publicat. Cal revisar lingüísticament i jurídicament la traducció abans de considerar-la definitiva.
+La versió catalana (revisió 2026-12-09-r4) es carrega des de `assets/guia-aepd-ca-revisada.js`; els títols es llegeixen sempre de `assets/guia-aepd-titols-ca.js`, revisats manualment. El fitxer `assets/guia-aepd-text-ca.js` és una còpia anterior conservada per compatibilitat, no la font que utilitza el lector actual. Les actualitzacions automàtiques generen un esborrany separat i no sobreescriuen el corpus publicat. Cal revisar lingüísticament i jurídicament la traducció abans de considerar-la definitiva.

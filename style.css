@@ -160,3 +160,8 @@ h1 { font-size: clamp(2.15rem, 5.2vw, 4.4rem); letter-spacing: -.045em; overflow
 .entry-body h3 { font-size: var(--body); letter-spacing: 0; margin: 1.15rem 0 .35rem; }
 .entry-body h3 + p { margin-top: 0; }
 .entry-body .fitxa-matisos li + li { margin-top: .5rem; }
+
+.consultes-rapides { border-block: 1px solid var(--line); padding-block: .8rem; margin-bottom: 1rem; }
+.consultes-rapides h2 { font-size: var(--body); margin: 0 0 .45rem; }
+.consultes-rapides ul { display: flex; flex-wrap: wrap; column-gap: 1.35rem; row-gap: .35rem; list-style: none; margin: 0; padding: 0; }
+.consultes-rapides a { font-size: var(--sm); }

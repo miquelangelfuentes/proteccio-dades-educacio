@@ -36,13 +36,16 @@ function link(text, href) {
   return anchor;
 }
 
-function guide(item) {
-  const range = item.inici === item.fi ? `p. ${item.inici}` : `p. ${item.inici}–${item.fi}`;
-  // El PDF oficial conté una portada sense numerar abans de la pàgina impresa 1.
-  const a = link(`Guia AEPD - ${item.cap}, ${range} (PDF en castellà)`,
-    `https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf#page=${item.inici + 1}`);
+function guidePage(page, title) {
+  // La portada no numerada fa que la pàgina del visor sigui una més que la impresa.
+  const a = link(title, `https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf#page=${page + 1}`);
   a.hreflang = "es";
   return a;
+}
+
+function guide(item) {
+  const range = item.inici === item.fi ? `p. ${item.inici}` : `p. ${item.inici}–${item.fi}`;
+  return guidePage(item.inici, `Guia AEPD - ${item.cap}, ${range} (PDF en castellà)`);
 }
 
 function card(item) {
@@ -68,9 +71,16 @@ function card(item) {
   if (item.related) {
     const source = byId.get(item.related);
     body.append(link(`Consulteu ${source.id} - ${source.nom}`, `#fitxa=${source.id}`));
+    const ref = el("p", "", "guide-source");
+    ref.append(guidePage(source.paginaDecisio, `Criteri de referència de l’AEPD - p. ${source.paginaDecisio} (PDF en castellà)`));
+    body.append(ref);
   } else {
     const source = el("p", "", "guide-source");
     source.append(guide(item));
+    if (item.paginaDecisio !== item.inici) {
+      source.append(document.createElement("br"), guidePage(item.paginaDecisio,
+        `Pàgina clau per a la decisió - p. ${item.paginaDecisio}`));
+    }
     body.append(source);
     const references = el("ul", "", "references");
     for (const a of [link("Correspondències a Catalunya", `correspondencies.html#${item.tema}`),

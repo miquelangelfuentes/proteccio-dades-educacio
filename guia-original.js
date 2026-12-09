@@ -78,7 +78,7 @@ function appendWithNotes(node, value) {
 }
 const caById = new Map(typeof apartatsGuiaCa !== "undefined" ? apartatsGuiaCa.map(item => [item.id, item]) : []);
 const reviewedTitles = typeof titolsGuiaCa === "object" ? titolsGuiaCa : {};
-const hasCatalan = typeof guiaCatalanaRevisio !== "undefined" && guiaCatalanaRevisio === "2026-12-09-r3" &&
+const hasCatalan = typeof guiaCatalanaRevisio !== "undefined" && guiaCatalanaRevisio === "2026-12-09-r4" &&
   caById.size === originalById.size && apartatsGuia.every(item => {
   const ca = caById.get(item.id);
   return ca && typeof reviewedTitles[item.id] === "string" && reviewedTitles[item.id].trim() && ca.tema === item.tema && ca.pagina === item.pagina && ca.blocs.length === item.blocs.length &&

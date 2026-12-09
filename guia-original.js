@@ -174,6 +174,12 @@ function buildAnswer(row, item) {
   }
   references.append(" - ", link("Enllaç directe", `#apartat=${item.id}`));
   body.append(references);
+  const precisions = {"conceptes-7":"responsable","conceptes-8":"responsable","principis-2":"base","principis-7":"base","recollida-5":"salut","recollida-7":"salut","seguretat-11":"bretxes","digital-19":"encarrec","ia-4":"decisions","ia-5":"decisions","drets-17":"decisions","imatge-2":"enregistraments"};
+  if (precisions[item.id]) {
+    const note = element("p", "", "guide-source");
+    note.append(link("Precisió jurídica de l’adaptació catalana (fora del text original)", `correspondencies.html#precisio-${precisions[item.id]}`));
+    body.append(note);
+  }
   const original = element("div");
   original.lang = item.lang;
   let list, previous, previousSource;

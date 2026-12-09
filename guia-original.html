@@ -7,6 +7,7 @@
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="style.css">
   <script defer src="assets/guia-aepd-text.js"></script>
+  <script defer src="assets/guia-aepd-text-ca.js"></script>
   <script defer src="guia-original.js"></script>
 </head>
 <body>
@@ -23,12 +24,14 @@
   <main class="wrap" id="contingut" tabindex="-1">
     <section class="intro" aria-labelledby="titular">
       <h1 class="correspondences-title" id="titular">Guia íntegra de l’AEPD</h1>
-      <p>Trobeu una pregunta, trieu un tema o obriu un capítol. El text de consulta és en castellà i enllaça al PDF original i als complements per a Catalunya.</p>
+      <p>Trobeu una pregunta, trieu un tema o obriu un capítol. Cada apartat enllaça al PDF original i als complements per a Catalunya.</p>
+      <p id="guia-nota-traduccio" hidden>Traducció automàtica al català, no oficial i pendent de revisió lingüística i jurídica. En cas de dubte, consulteu el text original en castellà.</p>
+      <p id="guia-nota-original">Text original en castellà. La traducció catalana no està disponible en aquesta versió.</p>
       <p><a href="assets/guia-proteccion-datos-ambito-educativo.pdf" hreflang="es">Obriu el PDF complet (en castellà)</a> - <a href="https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf" hreflang="es">Consulteu l’original al web de l’AEPD</a></p>
     </section>
     <div class="library guide-layout">
       <aside aria-labelledby="index-guia">
-        <details class="guide-chapters">
+        <details class="guide-chapters" open>
           <summary id="index-guia">Capítols i annexos</summary>
         <ol class="guide-index">
           <li><a href="assets/guia-proteccion-datos-ambito-educativo.pdf#page=7" data-page="6" data-context="">I. Introducció</a></li>
@@ -60,6 +63,10 @@
             <label for="guia-tema">Tema</label>
             <select id="guia-tema"><option value="">Tots els temes</option></select>
           </div>
+          <div class="filter-field guide-language-field">
+            <label for="guia-llengua">Llengua del text</label>
+            <select id="guia-llengua"><option value="ca" disabled>Català (traducció no oficial)</option><option value="es" selected>Castellà (original)</option></select>
+          </div>
           <button type="reset">Esborreu els filtres</button>
         </form>
         <p id="guia-status" role="status"></p>
@@ -69,7 +76,7 @@
     </div>
     <section class="reading" aria-labelledby="font-guia">
       <h2 id="font-guia">Font</h2>
-      <p>Origen de les dades: Agència Espanyola de Protecció de Dades, <cite lang="es">Guía sobre protección de datos personales en el ámbito educativo</cite>, novembre de 2026. La lectura web agrupa el text per apartats. El PDF íntegre inclou la portada, l’índex i la presentació institucional. Els complements catalans es poden consultar a les correspondències.</p>
+      <p>Origen de les dades: Agència Espanyola de Protecció de Dades, <cite lang="es">Guía sobre protección de datos personales en el ámbito educativo</cite>, novembre de 2026. La lectura web agrupa el text per apartats. La traducció catalana automàtica no és una versió oficial de l’AEPD. El PDF íntegre inclou la portada, l’índex i la presentació institucional. Els complements catalans es poden consultar a les correspondències.</p>
       <p><a href="https://www.aepd.es/la-agencia/datos-abiertos">Condicions de reutilització de l’AEPD</a></p>
     </section>
   </main>

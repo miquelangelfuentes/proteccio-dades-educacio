@@ -206,3 +206,10 @@ h1 { font-size: clamp(2.15rem, 5.2vw, 4.4rem); letter-spacing: -.045em; overflow
   .guide-form { grid-template-columns: minmax(0, 1fr); }
   .masthead nav { gap: .35rem 1rem; }
 }
+
+/* Notes de la guia: separades de la lectura principal. */
+.guide-note-ref { font-size: .68em; font-weight: 650; color: var(--forest); vertical-align: super; line-height: 0; margin-inline-start: .12em; }
+.guide-notes { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: .75rem; font-size: var(--sm); color: var(--muted); }
+.guide-notes h3 { margin-top: 0; color: var(--ink); }
+.guide-notes p { margin: .25rem 0 .6rem; }
+.guide-notes li { padding-inline-start: .15rem; }

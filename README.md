@@ -1,13 +1,13 @@
 # Protecció de dades en l’àmbit educatiu
 
-Catàleg en català a partir de la *Guía sobre protección de datos personales en el ámbito educativo*, publicada per l’AEPD el novembre de 2026. El catàleg conté 112 fitxes de consulta amb exemples ficticis i enllaços als apartats de la guia íntegra. També hi ha 30 casos pràctics ficticis i un glossari de 12 termes. La pàgina de correspondències recull fonts i procediments aplicables a Catalunya.
+Catàleg en català a partir de la *Guía sobre protección de datos personales en el ámbito educativo*, publicada per l’AEPD el novembre de 2026. El catàleg conté 112 fitxes de consulta amb exemples ficticis i enllaços als apartats de la guia íntegra. També hi ha 112 casos pràctics ficticis i un glossari de 74 termes. La pàgina de correspondències recull fonts i procediments aplicables a Catalunya.
 
 ## Obriu i modifiqueu el catàleg
 
 Obriu `index.html` localment. També podeu executar `python3 -m http.server 8000` i obrir <http://localhost:8000>. A GitHub Pages, seleccioneu **Deploy from a branch**, la branca `main` i l’arrel `/ (root)`.
 
 - `assets/fitxes.js` i `assets/fitxes-ampliades.js` contenen les fitxes de consulta i les referències als apartats i pàgines de la guia.
-- `assets/situacions.js` conté els exemples ficticis i el glossari.
+- `assets/situacions.js` i `assets/situacions-ampliades.js` contenen els casos ficticis, un per fitxa. `assets/glossari-ampliat.js` complementa el glossari inicial. Les definicions són de síntesi pròpia, no citacions literals.
 - `app.js` implementa la cerca, els filtres i els enllaços directes.
 - `correspondencies.html` recull les fonts catalanes i el marc normatiu.
 - `style.css` defineix el disseny i carrega la tipografia Inter localment.

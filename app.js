@@ -13,10 +13,11 @@ const views = get("views");
 const form = get("filters");
 const results = get("entries");
 const normalize = text => String(text).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
-const byId = new Map(fitxes.map(item => [item.id, item]));
+const totesLesFitxes = [...fitxes, ...fitxesAmpliades];
+const byId = new Map(totesLesFitxes.map(item => [item.id, item]));
 const prefixes = {fitxes: ["fitxa", "fitxes"], casos: ["cas pràctic", "casos pràctics"], glossari: ["terme", "termes"]};
 const rows = {
-  fitxes,
+  fitxes: totesLesFitxes,
   casos: situacions.map(([id, related, nom, resum, pas, criteri]) => ({id, related, nom, resum, pas, criteri, tema: byId.get(related).tema})),
   glossari: termes.map(([nom, resum, related]) => ({nom, resum, related, tema: byId.get(related).tema})),
 };
@@ -59,6 +60,7 @@ function card(item) {
   summary.append(metadata);
   const body = el("div", "", "entry-body");
   if (item.related) body.append(el("p", "Cas fictici elaborat per al catàleg."));
+  if (!item.related) body.append(el("h3", "Resposta breu"));
   body.append(el("p", item.resum));
   if (item.matisos?.length) {
     const points = el("ul", "", "fitxa-matisos");
@@ -67,7 +69,7 @@ function card(item) {
   }
   if (item.criteri) body.append(el("h3", "Què pot canviar la decisió"), el("p", item.criteri));
   body.append(el("h3", "Com actuar al centre"), el("p", item.pas));
-  if (item.exemple) body.append(el("h3", "Exemple"), el("p", item.exemple));
+  if (item.exemple) body.append(el("h3", "Exemple fictici"), el("p", item.exemple));
   if (item.related) {
     const source = byId.get(item.related);
     body.append(link(`Consulteu ${source.id} - ${source.nom}`, `#fitxa=${source.id}`));
@@ -77,14 +79,18 @@ function card(item) {
   } else {
     const source = el("p", "", "guide-source");
     source.append(guide(item));
-    source.append(document.createElement("br"), link("Llegiu el text original al web", `guia-original.html#pagina-${item.paginaDecisio}`));
+    if (item.apartats?.length) {
+      for (const [i, id] of item.apartats.entries()) {
+        source.append(document.createElement("br"), link(`Llegiu l’apartat ${i+1} a la guia íntegra`, `guia-original.html#apartat=${id}`));
+      }
+    } else source.append(document.createElement("br"), link("Llegiu la guia íntegra al web", `guia-original.html#pagina-${item.paginaDecisio}`));
     if (item.paginaDecisio !== item.inici) {
       source.append(document.createElement("br"), guidePage(item.paginaDecisio,
         `Pàgina clau per a la decisió - p. ${item.paginaDecisio}`));
     }
     body.append(source);
     const references = el("ul", "", "references");
-    for (const a of [link("Correspondències a Catalunya", `correspondencies.html#${item.tema}`),
+    for (const a of [link("Orientacions i fonts per a Catalunya", `correspondencies.html#${item.tema}`),
       link(`Enllaç directe a ${item.id}`, `#fitxa=${item.id}`)]) {
       const row = el("li");
       row.append(a);
@@ -105,9 +111,10 @@ function card(item) {
 function render() {
   const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
   const shown = rows[view].filter(item => {
-    const index = normalize([item.nom, item.resum, item.id, item.related, item.pas, item.criteri, item.exemple, ...(item.matisos || []), temes[item.tema][0]].join(" "));
+    const index = normalize([item.nom, item.resum, item.id, item.related, item.pas, item.criteri, item.exemple, ...(item.apartats || []), ...(item.matisos || []), temes[item.tema][0]].join(" "));
     return (!theme.value || theme.value === item.tema) && words.every(word => index.includes(word));
   });
+  if (view === "fitxes" && !words.length) shown.sort((a,b) => Object.keys(temes).indexOf(a.tema) - Object.keys(temes).indexOf(b.tema) || a.id.localeCompare(b.id,"ca",{numeric:true}));
   const label = prefixes[view][Number(shown.length !== 1)];
   get("status").textContent = shown.length ? `${shown.length} ${label}` : "Cap resultat. Proveu una altra cerca o esborreu els filtres.";
   if (view === "glossari") {
@@ -130,7 +137,7 @@ function reset() {
 }
 
 function navigate() {
-  const id = /^#fitxa=([A-Z]+-\d\d)$/.exec(location.hash)?.[1];
+  const id = /^#fitxa=([A-Z]+-\d{2,3})$/.exec(location.hash)?.[1];
   if (!id) return;
   const targetView = id.startsWith("CAS-") ? "casos" : "fitxes";
   if (!rows[targetView].some(item => item.id === id)) return;

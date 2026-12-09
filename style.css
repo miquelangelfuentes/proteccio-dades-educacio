@@ -186,3 +186,23 @@ h1 { font-size: clamp(2.15rem, 5.2vw, 4.4rem); letter-spacing: -.045em; overflow
 .guide-entry[data-topic="digital"], .guide-entry[data-topic="ia"] { --accent: #514578; }
 .guide-entry[data-topic="drets"], .guide-entry[data-topic="comunitat"] { --accent: #28624d; }
 .guide-tag { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, white); }
+
+/* Navegació coherent i lectura de la guia íntegra. */
+.masthead nav { max-width: 100%; min-width: 0; align-items: center; }
+.masthead nav a { padding-block: .2rem; }
+.masthead nav a[aria-current="page"] { font-weight: 750; text-decoration-thickness: .16em; text-underline-offset: .3em; }
+.guide-layout aside { min-width: 0; }
+.guide-chapters > summary { margin-top: 0; }
+.guide-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: end; }
+.guide-form .filter-field:first-child { grid-column: 1 / -1; }
+.guide-form select { min-width: 0; }
+.guide-form button { justify-self: start; }
+.guide-section-heading { font-size: 1.125rem; line-height: 1.45; color: var(--forest); background: var(--tint); padding: .8rem .9rem; margin: 1.2rem 0 .45rem; overflow-wrap: anywhere; }
+.guide-entry > summary { overflow-wrap: anywhere; }
+.guide-answer p, .guide-answer li { overflow-wrap: anywhere; }
+#guia-status { color: var(--muted); font-size: var(--sm); margin: 1.25rem 0 .75rem; }
+@media (max-width: 720px) {
+  .guide-layout aside { padding-block: .5rem; }
+  .guide-form { grid-template-columns: minmax(0, 1fr); }
+  .masthead nav { gap: .35rem 1rem; }
+}

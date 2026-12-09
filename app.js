@@ -12,14 +12,14 @@ const theme = get("theme");
 const views = get("views");
 const form = get("filters");
 const results = get("entries");
-const normalize = text => String(text).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+const normalize = text => String(text).normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[’‘]/gu, "\x27").toLowerCase();
 const totesLesFitxes = [...fitxes, ...fitxesAmpliades];
 const byId = new Map(totesLesFitxes.map(item => [item.id, item]));
 const prefixes = {fitxes: ["fitxa", "fitxes"], casos: ["cas pràctic", "casos pràctics"], glossari: ["terme", "termes"]};
 const rows = {
   fitxes: totesLesFitxes,
-  casos: situacions.map(([id, related, nom, resum, pas, criteri]) => ({id, related, nom, resum, pas, criteri, tema: byId.get(related).tema})),
-  glossari: termes.map(([nom, resum, related]) => ({nom, resum, related, tema: byId.get(related).tema})),
+  casos: [...situacions, ...situacionsAmpliades].map(([id, related, nom, resum, pas, criteri]) => ({id, related, nom, resum, pas, criteri, tema: byId.get(related).tema})),
+  glossari: [...termes, ...termesAmpliats].map(([nom, resum, related]) => ({nom, resum, related, tema: byId.get(related).tema})),
 };
 const casPerFitxa = new Map(rows.casos.map(cas => [cas.related, cas]));
 let view = "fitxes";
@@ -75,6 +75,8 @@ function card(item) {
     body.append(link(`Consulteu ${source.id} - ${source.nom}`, `#fitxa=${source.id}`));
     const ref = el("p", "", "guide-source");
     ref.append(guidePage(source.paginaDecisio, `Criteri de referència de l’AEPD - p. ${source.paginaDecisio} (PDF en castellà)`));
+    for (const id of source.apartats || []) ref.append(document.createElement("br"), link(titolsGuiaCa[id] || id, `guia-original.html#apartat=${id}`));
+    ref.append(document.createElement("br"), link("Orientacions i fonts per a Catalunya", `correspondencies.html#${source.tema}`));
     body.append(ref);
   } else {
     const source = el("p", "", "guide-source");
@@ -123,7 +125,7 @@ function render() {
     const sort = new Intl.Collator("ca");
     for (const item of shown.sort((a, b) => sort.compare(a.nom, b.nom))) {
       const description = el("dd", item.resum + " ");
-      description.append(link(item.related, `#fitxa=${item.related}`));
+      description.append(link(`Fitxa ${item.related}: ${byId.get(item.related).nom}`, `#fitxa=${item.related}`));
       list.append(el("dt", item.nom), description);
     }
     results.replaceChildren(list);

@@ -46,6 +46,36 @@ function link(label, href) {
 }
 
 const originalById = new Map(apartatsGuia.map(item => [item.id, item]));
+// Notes extretes del PDF: no s'han de barrejar amb el text de lectura.
+const noteBlocks = {
+  "seguretat-7": {1: 2, 2: 2, 3: 2, 4: 2},
+  "seguretat-9": {3: 3},
+  "seguretat-10": {1: 5},
+  "recollida-13": {9: 6}
+};
+const notesFor = {
+  "conceptes-20": [1], "seguretat-7": [2,3], "seguretat-9": [4],
+  "seguretat-10": [5], "recollida-13": [6]
+};
+const noteRefs = {
+  "conceptes-20": {1: [/datos1\b/u, "datos[1]"]},
+  "seguretat-7": {0: [/datos2\b/u, "datos[2]"], 21: [/personas físicas 3\./u, "personas físicas[3]."]},
+  "seguretat-9": {0: [/personales4\b/u, "personales[4]"]},
+  "recollida-13": {1: [/voluntad6\b/u, "voluntad[6]"]}
+};
+function footnoteText(item, i, value) {
+  const fix = noteRefs[item.id]?.[i];
+  return item.lang === "es" && fix ? value.replace(fix[0], fix[1]) : value;
+}
+function appendWithNotes(node, value) {
+  for (const part of value.split(/(\[[1-6]\])/u)) {
+    if (/^\[[1-6]\]$/u.test(part)) {
+      const sup = element("sup", part.slice(1,-1), "guide-note-ref");
+      sup.setAttribute("aria-label", "Nota " + part.slice(1,-1));
+      node.append(sup);
+    } else if (part) node.append(part);
+  }
+}
 const caById = new Map(typeof apartatsGuiaCa !== "undefined" ? apartatsGuiaCa.map(item => [item.id, item]) : []);
 const hasCatalan = caById.size === originalById.size && apartatsGuia.every(item => {
   const ca = caById.get(item.id);
@@ -66,7 +96,7 @@ function makeEntries() {
     const titol = item.id === "seguretat-7"
       ? (useCa ? "Compliment de l’Esquema Nacional de Seguretat (ENS) per part de les administracions i els centres educatius" :
         "Cumplimiento por las Administraciones y los centros educativos del Esquema Nacional de Seguridad (ENS).")
-      : item.titol;
+      : item.id === "seguretat-10" && !useCa ? item.titol.replace(/personas5\?/u, "personas?") : item.titol;
     return {
       ...item, titol, lang: useCa ? "ca" : "es", original,
       end: Math.max(item.pagina, ...item.blocs.map(([page]) => page)),
@@ -111,13 +141,16 @@ function details(item, terms) {
   const summary = element("summary");
   const title = element("span", item.titol, "entry-title");
   title.lang = item.lang;
+  if (item.id === "seguretat-10") { const sup = element("sup", "5", "guide-note-ref"); sup.setAttribute("aria-label", "Nota 5"); title.append(sup); }
   const tag = element("span", topics.get(item.tema).tag, "guide-tag");
   const range = item.end === item.pagina ? `p. ${item.pagina}` : `p. ${item.pagina}–${item.end}`;
   summary.append(title, tag, element("span", range, "guide-range"));
   if (terms.length) {
     const found = item.blocs.find(([, , text], i) => terms.some(choices => choices.some(word => normalize(text + " " + item.original.blocs[i][2]).includes(word))));
     if (found) {
-      const excerpt = element("span", found[2].length > 165 ? found[2].slice(0, 165).replace(/\s+\S*$/, "") + "…" : found[2], "guide-excerpt");
+      const excerpt = element("span", "", "guide-excerpt");
+      const excerptText = footnoteText(item, item.blocs.indexOf(found), found[2]);
+      appendWithNotes(excerpt, excerptText.length > 165 ? excerptText.slice(0, 165).replace(/\s+\S*$/, "") + "…" : excerptText);
       excerpt.lang = item.lang;
       summary.append(excerpt);
     }
@@ -145,7 +178,9 @@ function buildAnswer(row, item) {
   const bullets = /^[◥▪•●□►]\s*/u;
   const numbered = /^(\d+)\.\s+/u;
   for (const [i, [page, kind, text]] of item.blocs.entries()) {
+    if (noteBlocks[item.id]?.[i]) continue;
     const source = item.original.blocs[i][2];
+    const display = footnoteText(item, i, text);
     const bullet = kind === "li" && bullets.test(source);
     const number = kind === "li" && numbered.exec(source);
     // Reconstrueix els fragments que l'extracció del PDF havia separat.
@@ -153,7 +188,7 @@ function buildAnswer(row, item) {
       !/[.!?:…]$/.test(previousSource.trim()) &&
       (/^\p{Ll}/u.test(source) || /^\d+\.\d/u.test(source));
     if (continuation) {
-      previous.append(" " + text);
+      appendWithNotes(previous, " " + display);
       previous.dataset.pdfPageEnd = page;
       previousSource = source;
       continue;
@@ -164,14 +199,16 @@ function buildAnswer(row, item) {
         list = element(type);
         original.append(list);
       }
-      const li = element("li", text.replace(number ? numbered : bullets, ""));
+      const li = element("li");
+      appendWithNotes(li, display.replace(number ? numbered : bullets, ""));
       if (number) li.value = Number(number[1]);
       li.dataset.pdfPage = page;
       list.append(li);
       previous = li;
     } else {
       list = null;
-      const paragraph = element("p", text);
+      const paragraph = element("p");
+      appendWithNotes(paragraph, display);
       paragraph.dataset.pdfPage = page;
       original.append(paragraph);
       previous = paragraph;
@@ -179,6 +216,37 @@ function buildAnswer(row, item) {
     previousSource = source;
   }
   body.append(original);
+  if (notesFor[item.id]) {
+    const notes = element("section", "", "guide-notes");
+    const heading = element("h3", item.lang === "ca" ? "Notes del document original" : "Notas del documento original");
+    notes.append(heading);
+    const list = element("ol");
+    for (const n of notesFor[item.id]) {
+      const li = element("li");
+      li.value = n;
+      const noteSources = item.lang === "ca" ? caById : originalById;
+      const fragments = [];
+      for (const [id, blocks] of Object.entries(noteBlocks)) {
+        const noteItem = noteSources.get(id);
+        if (!noteItem) continue;
+        for (const [i, number] of Object.entries(blocks)) {
+          if (number === n) fragments.push(noteItem.blocs[Number(i)]);
+        }
+      }
+      if (fragments.length) {
+        for (const [i, fragment] of fragments.entries()) {
+          const value = i === 0 ? fragment[2].replace(/^\d+\s+/u, "") : fragment[2];
+          li.append(element("p", value));
+        }
+      } else {
+        const notePage = n === 1 ? 19 : 32;
+        li.append(link(item.lang === "ca" ? "Consulteu la nota al PDF original" : "Consulte la nota en el PDF original", pdf + "#page=" + (notePage+1)));
+      }
+      list.append(li);
+    }
+    notes.append(list);
+    body.append(notes);
+  }
   row.append(body);
 }
 

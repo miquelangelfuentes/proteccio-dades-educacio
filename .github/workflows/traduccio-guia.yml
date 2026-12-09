@@ -15,9 +15,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y apertium-spa-cat cg3
+          sudo apt-get install -y apertium-spa-cat cg3 apertium-lex-tools
+          command -v lrx-proc
           apertium -l
-          printf 'La protección de datos personales.\n' | apertium -u spa-cat
+          test "$(printf 'La protección de datos personales.\n' | apertium -u spa-cat_iec2017)" = 'La protecció de dades personals.'
       - name: Traducció i verificació estructural
         run: |
           python3 - <<'PY'
@@ -40,13 +41,16 @@ jobs:
                   inp = pathlib.Path(tmp)/'entrada.txt'
                   out = pathlib.Path(tmp)/'sortida.txt'
                   inp.write_text(s+'\n',encoding='utf-8')
-                  result = subprocess.run(['apertium','-u','spa-cat',str(inp),str(out)],text=True,capture_output=True)
-                  if result.returncode:
+                  result = subprocess.run(['apertium','-u','spa-cat_iec2017',str(inp),str(out)],text=True,capture_output=True)
+                  if result.returncode or result.stderr.strip():
                       raise RuntimeError(f'Apertium: {result.returncode} {result.stderr[:1000]}')
-                  return out.read_text(encoding='utf-8')
+                  translated = out.read_text(encoding='utf-8')
+                  if not translated.strip():
+                      raise RuntimeError('Apertium ha produït una sortida buida')
+                  return translated
           values = []
-          for i in range(0,len(slots),16):
-              chunk = [p for _,_,p in slots[i:i+16]]
+          for i in range(0,len(slots),64):
+              chunk = [p for _,_,p in slots[i:i+64]]
               try:
                   merged = translate(('\n'+sep+'\n').join(chunk))
                   batch = merged.split(sep)
@@ -59,6 +63,9 @@ jobs:
               parts[i][j] = re.match(r'\s*',p).group() + value.strip() + re.search(r'\s*$',p).group()
           translated = [''.join(row).strip() for row in parts]
           assert all(translated), 'Hi ha blocs buits'
+          assert len(translated) == len(strings)
+          print('Blocs modificats:', sum(a != b for a,b in zip(strings,translated)))
+          assert sum(a != b for a,b in zip(strings,translated)) > len(strings)*0.8, 'Traducció incompleta'
           assert len(translated) == len(strings)
           it = iter(translated)
           for item in items:

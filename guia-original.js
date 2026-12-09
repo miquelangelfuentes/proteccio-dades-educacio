@@ -45,12 +45,38 @@ function link(label, href) {
   return anchor;
 }
 
-const entries = apartatsGuia.map(item => ({
-  ...item,
-  end: Math.max(item.pagina, ...item.blocs.map(([page]) => page)),
-  title: normalize(item.titol),
-  text: normalize(item.blocs.map(([, , text]) => text).join(" ")),
-}));
+const originalById = new Map(apartatsGuia.map(item => [item.id, item]));
+const caById = new Map(typeof apartatsGuiaCa !== "undefined" ? apartatsGuiaCa.map(item => [item.id, item]) : []);
+const hasCatalan = caById.size === originalById.size && apartatsGuia.every(item => {
+  const ca = caById.get(item.id);
+  return ca && ca.tema === item.tema && ca.pagina === item.pagina && ca.blocs.length === item.blocs.length &&
+    ca.blocs.every((block, i) => block[0] === item.blocs[i][0] && block[1] === item.blocs[i][1] && block[2].trim());
+});
+const language = get("guia-llengua");
+language.value = hasCatalan ? "ca" : "es";
+language.querySelector('option[value="ca"]').disabled = !hasCatalan;
+get("guia-nota-traduccio").hidden = !hasCatalan;
+get("guia-nota-original").hidden = hasCatalan;
+
+function makeEntries() {
+  const useCa = language.value === "ca" && hasCatalan;
+  const source = useCa ? apartatsGuiaCa : apartatsGuia;
+  return source.filter(item => item.id !== "seguretat-6").map(item => {
+    const original = originalById.get(item.id);
+    const titol = item.id === "seguretat-7"
+      ? (useCa ? "Compliment de l’Esquema Nacional de Seguretat (ENS) per part de les administracions i els centres educatius" :
+        "Cumplimiento por las Administraciones y los centros educativos del Esquema Nacional de Seguridad (ENS).")
+      : item.titol;
+    return {
+      ...item, titol, lang: useCa ? "ca" : "es", original,
+      end: Math.max(item.pagina, ...item.blocs.map(([page]) => page)),
+      title: normalize(titol + " " + original.titol),
+      text: normalize(item.blocs.map(([, , text]) => text).join(" ") + " " +
+        original.blocs.map(([, , text]) => text).join(" ")),
+    };
+  });
+}
+let entries = makeEntries();
 
 function queryTerms() {
   const input = query.value.trim();
@@ -72,20 +98,27 @@ function score(item, terms) {
 }
 
 function details(item, terms) {
+  if (!item.blocs.length) {
+    const heading = element("h3", item.titol, "guide-section-heading");
+    heading.id = item.id;
+    heading.lang = item.lang;
+    heading.tabIndex = -1;
+    return heading;
+  }
   const row = element("details", "", "entry guide-entry");
   row.id = item.id;
   row.dataset.topic = item.tema;
   const summary = element("summary");
   const title = element("span", item.titol, "entry-title");
-  title.lang = "es";
+  title.lang = item.lang;
   const tag = element("span", topics.get(item.tema).tag, "guide-tag");
   const range = item.end === item.pagina ? `p. ${item.pagina}` : `p. ${item.pagina}–${item.end}`;
   summary.append(title, tag, element("span", range, "guide-range"));
   if (terms.length) {
-    const found = item.blocs.find(([, , text]) => terms.some(choices => choices.some(word => normalize(text).includes(word))));
+    const found = item.blocs.find(([, , text], i) => terms.some(choices => choices.some(word => normalize(text + " " + item.original.blocs[i][2]).includes(word))));
     if (found) {
       const excerpt = element("span", found[2].length > 165 ? found[2].slice(0, 165).replace(/\s+\S*$/, "") + "…" : found[2], "guide-excerpt");
-      excerpt.lang = "es";
+      excerpt.lang = item.lang;
       summary.append(excerpt);
     }
   }
@@ -107,23 +140,43 @@ function buildAnswer(row, item) {
   references.append(" - ", link("Enllaç directe", `#apartat=${item.id}`));
   body.append(references);
   const original = element("div");
-  original.lang = "es";
-  let list;
-  for (const [page, kind, text] of item.blocs) {
-    if (kind === "li" && /^[◥▪•●□►]/u.test(text)) {
-      if (!list) {
-        list = element("ul");
+  original.lang = item.lang;
+  let list, previous, previousSource;
+  const bullets = /^[◥▪•●□►]\s*/u;
+  const numbered = /^(\d+)\.\s+/u;
+  for (const [i, [page, kind, text]] of item.blocs.entries()) {
+    const source = item.original.blocs[i][2];
+    const bullet = kind === "li" && bullets.test(source);
+    const number = kind === "li" && numbered.exec(source);
+    // Reconstrueix els fragments que l'extracció del PDF havia separat.
+    const continuation = previous && !bullet && !number &&
+      !/[.!?:…]$/.test(previousSource.trim()) &&
+      (/^\p{Ll}/u.test(source) || /^\d+\.\d/u.test(source));
+    if (continuation) {
+      previous.append(" " + text);
+      previous.dataset.pdfPageEnd = page;
+      previousSource = source;
+      continue;
+    }
+    if (bullet || number) {
+      const type = number ? "ol" : "ul";
+      if (!list || list.localName !== type) {
+        list = element(type);
         original.append(list);
       }
-      const li = element("li", text.replace(/^[◥▪•●□►]\s*/u, ""));
+      const li = element("li", text.replace(number ? numbered : bullets, ""));
+      if (number) li.value = Number(number[1]);
       li.dataset.pdfPage = page;
       list.append(li);
+      previous = li;
     } else {
       list = null;
       const paragraph = element("p", text);
       paragraph.dataset.pdfPage = page;
       original.append(paragraph);
+      previous = paragraph;
     }
+    previousSource = source;
   }
   body.append(original);
   row.append(body);
@@ -153,7 +206,7 @@ function navigate() {
     theme.focus();
     return;
   }
-  const item = id ? entries.find(row => row.id === id) :
+  const item = id ? entries.find(row => row.id === (id === "seguretat-6" ? "seguretat-7" : id)) :
     Number.isFinite(page) ? (entries.find(row => row.pagina === page && row.blocs.length) ||
       entries.find(row => row.blocs.some(([number]) => number === page)) ||
       entries.find(row => row.pagina >= Math.max(6, page) && row.blocs.length)) : null;
@@ -162,9 +215,11 @@ function navigate() {
   theme.value = item.tema;
   render();
   const row = get(item.id);
-  row.open = true;
-  buildAnswer(row, item);
-  row.querySelector("summary").focus();
+  if (row.localName === "details") {
+    row.open = true;
+    buildAnswer(row, item);
+    row.querySelector("summary").focus();
+  } else row.focus();
 }
 
 function refresh() {
@@ -187,6 +242,7 @@ get("guia-cerca").addEventListener("reset", event => {
 });
 query.addEventListener("input", refresh);
 theme.addEventListener("change", refresh);
+language.addEventListener("change", () => { entries = makeEntries(); refresh(); });
 window.addEventListener("hashchange", navigate);
 render();
 navigate();

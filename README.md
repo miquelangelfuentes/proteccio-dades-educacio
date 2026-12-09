@@ -1,6 +1,6 @@
 # Protecció de dades en l’àmbit educatiu
 
-Catàleg en català a partir de la *Guía sobre protección de datos personales en el ámbito educativo*, publicada per l’AEPD el novembre de 2026. Conté 30 fitxes, 6 casos ficticis i un glossari de 12 termes. La pàgina de correspondències recull fonts i procediments aplicables a Catalunya.
+Catàleg en català a partir de la *Guía sobre protección de datos personales en el ámbito educativo*, publicada per l’AEPD el novembre de 2026. Conté 30 fitxes, 30 casos ficticis (un per fitxa) i un glossari de 12 termes. La pàgina de correspondències recull fonts i procediments aplicables a Catalunya.
 
 ## Obriu i modifiqueu el catàleg
 

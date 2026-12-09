@@ -20,6 +20,7 @@ const rows = {
   casos: situacions.map(([id, related, nom, resum, pas, criteri]) => ({id, related, nom, resum, pas, criteri, tema: byId.get(related).tema})),
   glossari: termes.map(([nom, resum, related]) => ({nom, resum, related, tema: byId.get(related).tema})),
 };
+const casPerFitxa = new Map(rows.casos.map(cas => [cas.related, cas]));
 let view = "fitxes";
 
 function el(tag, text = "", className = "") {
@@ -54,6 +55,7 @@ function card(item) {
   metadata.append(el("span", temes[item.tema][0]), el("span", item.id));
   summary.append(metadata);
   const body = el("div", "", "entry-body");
+  if (item.related) body.append(el("p", "Cas fictici elaborat per al catàleg."));
   body.append(el("p", item.resum));
   if (item.matisos?.length) {
     const points = el("ul", "", "fitxa-matisos");
@@ -76,6 +78,12 @@ function card(item) {
       const row = el("li");
       row.append(a);
       references.append(row);
+    }
+    const cas = casPerFitxa.get(item.id);
+    if (cas) {
+      const row = el("li");
+      row.append(link(`Cas pràctic - ${cas.nom}`, `#fitxa=${cas.id}`));
+      references.prepend(row);
     }
     body.append(references);
   }

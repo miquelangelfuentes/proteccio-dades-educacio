@@ -165,3 +165,16 @@ h1 { font-size: clamp(2.15rem, 5.2vw, 4.4rem); letter-spacing: -.045em; overflow
 .consultes-rapides h2 { font-size: var(--body); margin: 0 0 .45rem; }
 .consultes-rapides ul { display: flex; flex-wrap: wrap; column-gap: 1.35rem; row-gap: .35rem; list-style: none; margin: 0; padding: 0; }
 .consultes-rapides a { font-size: var(--sm); }
+
+.guide-index { list-style: none; margin: 0; padding: 0; }
+.guide-index li + li { margin-top: .35rem; }
+.guide-index a[aria-current="location"] { color: var(--ink); font-weight: 750; }
+.guide-layout { align-items: start; }
+.guide-form { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+.guide-form .filter-field { flex: 1 1 17rem; }
+.guide-form button { margin-top: 0; }
+.guide-results { max-height: 18rem; overflow: auto; padding-inline-start: 1.4rem; }
+.guide-controls { gap: .65rem 1rem; }
+.guide-page { border: 1px solid var(--line); background: white; padding: clamp(.85rem, 3vw, 1.5rem); }
+.guide-page h3 { margin-top: 0; }
+.guide-page pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; max-width: 76ch; }

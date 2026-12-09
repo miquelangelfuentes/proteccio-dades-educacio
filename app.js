@@ -77,6 +77,7 @@ function card(item) {
   } else {
     const source = el("p", "", "guide-source");
     source.append(guide(item));
+    source.append(document.createElement("br"), link("Llegiu el text original al web", `guia-original.html#pagina-${item.paginaDecisio}`));
     if (item.paginaDecisio !== item.inici) {
       source.append(document.createElement("br"), guidePage(item.paginaDecisio,
         `Pàgina clau per a la decisió - p. ${item.paginaDecisio}`));

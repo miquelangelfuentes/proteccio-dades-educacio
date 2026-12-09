@@ -25,3 +25,7 @@ La cerca i els filtres s’executen al navegador. No s’incorporen comptes, emm
 Font principal: [guia original de l’AEPD, novembre de 2026](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf). Síntesi i codi preparats per a Miquel Àngel Fuentes sota [MIT](LICENSE.txt). Inter, de Rasmus Andersson, sota [SIL OFL 1.1](fonts/OFL.txt).
 
 S’ha utilitzat IA per redactar la síntesi i implementar el web. S’han contrastat els apartats amb la guia i s’han consultat fonts oficials catalanes.
+
+## Guia íntegra de l’AEPD
+
+`guia-original.html` permet consultar l’edició de novembre de 2026. El PDF a `assets/` conserva els bytes del document original. `assets/guia-aepd-text.js` conté el text extret per pàgina amb `pdftotext -layout` per oferir cerca local. L’índex remet als complements pertinents de l’APDCAT, disponibles a la pàgina de correspondències. Origen de les dades: Agència Espanyola de Protecció de Dades. [Condicions de reutilització](https://www.aepd.es/la-agencia/datos-abiertos).

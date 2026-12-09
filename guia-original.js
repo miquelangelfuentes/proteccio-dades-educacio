@@ -78,7 +78,7 @@ function appendWithNotes(node, value) {
 }
 const caById = new Map(typeof apartatsGuiaCa !== "undefined" ? apartatsGuiaCa.map(item => [item.id, item]) : []);
 const reviewedTitles = typeof titolsGuiaCa === "object" ? titolsGuiaCa : {};
-const hasCatalan = typeof guiaCatalanaRevisio !== "undefined" && guiaCatalanaRevisio === "2026-12-09-r4" &&
+const hasCatalan = typeof guiaCatalanaRevisio !== "undefined" && guiaCatalanaRevisio === "2026-12-09-r7" &&
   caById.size === originalById.size && apartatsGuia.every(item => {
   const ca = caById.get(item.id);
   return ca && typeof reviewedTitles[item.id] === "string" && reviewedTitles[item.id].trim() && ca.tema === item.tema && ca.pagina === item.pagina && ca.blocs.length === item.blocs.length &&
@@ -180,6 +180,14 @@ function buildAnswer(row, item) {
     note.append(link("Precisió jurídica de l’adaptació catalana (fora del text original)", `correspondencies.html#precisio-${precisions[item.id]}`));
     body.append(note);
   }
+  if (item.id === "digital-22") {
+    const warning = element("p", "", "guide-source");
+    warning.append(item.lang === "ca"
+      ? "Nota editorial: una frase sobre les dades identificatives del personal queda interrompuda en el text extret. "
+      : "Nota editorial: una frase sobre los datos identificativos del personal queda interrumpida en el texto extraído. ");
+    warning.append(link(item.lang === "ca" ? "Consulteu la pàgina 79 del PDF original." : "Consulte la página 79 del PDF original.", pdf + "#page=80"));
+    body.append(warning);
+  }
   const original = element("div");
   original.lang = item.lang;
   let list, previous, previousSource;
@@ -192,9 +200,11 @@ function buildAnswer(row, item) {
     const bullet = kind === "li" && bullets.test(source);
     const number = kind === "li" && numbered.exec(source);
     // Reconstrueix els fragments que l'extracció del PDF havia separat.
+    const splitArticle = /\bart\.$/iu.test(previousSource?.trim() || "") && /^\d+\.\d/u.test(source);
+    const splitClause = item.id === "digital-12" && i === 1;
     const continuation = previous && !bullet && !number &&
-      !/[.!?:…]$/.test(previousSource.trim()) &&
-      (/^\p{Ll}/u.test(source) || /^\d+\.\d/u.test(source));
+      (splitArticle || splitClause || (!/[.!?:…]$/.test(previousSource.trim()) &&
+      (/^\p{Ll}/u.test(source) || /^\d+\.\d/u.test(source))));
     if (continuation) {
       appendWithNotes(previous, " " + display);
       previous.dataset.pdfPageEnd = page;

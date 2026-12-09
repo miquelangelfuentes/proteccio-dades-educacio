@@ -156,3 +156,7 @@ h1 { font-size: clamp(2.15rem, 5.2vw, 4.4rem); letter-spacing: -.045em; overflow
 
 .guide-source { border-inline-start: 3px solid var(--forest); background: var(--tint); padding: .6rem .8rem; }
 .guide-source a { font-weight: 680; }
+
+.entry-body h3 { font-size: var(--body); letter-spacing: 0; margin: 1.15rem 0 .35rem; }
+.entry-body h3 + p { margin-top: 0; }
+.entry-body .fitxa-matisos li + li { margin-top: .5rem; }

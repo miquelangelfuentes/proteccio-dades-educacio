@@ -17,7 +17,7 @@ const byId = new Map(fitxes.map(item => [item.id, item]));
 const prefixes = {fitxes: ["fitxa", "fitxes"], casos: ["cas pràctic", "casos pràctics"], glossari: ["terme", "termes"]};
 const rows = {
   fitxes,
-  casos: situacions.map(([id, related, nom, resum, pas]) => ({id, related, nom, resum, pas, tema: byId.get(related).tema})),
+  casos: situacions.map(([id, related, nom, resum, pas, criteri]) => ({id, related, nom, resum, pas, criteri, tema: byId.get(related).tema})),
   glossari: termes.map(([nom, resum, related]) => ({nom, resum, related, tema: byId.get(related).tema})),
 };
 let view = "fitxes";
@@ -54,7 +54,15 @@ function card(item) {
   metadata.append(el("span", temes[item.tema][0]), el("span", item.id));
   summary.append(metadata);
   const body = el("div", "", "entry-body");
-  body.append(el("p", item.resum), el("p", item.pas));
+  body.append(el("p", item.resum));
+  if (item.matisos?.length) {
+    const points = el("ul", "", "fitxa-matisos");
+    item.matisos.forEach(text => points.append(el("li", text)));
+    body.append(el("h3", "Què cal tenir en compte"), points);
+  }
+  if (item.criteri) body.append(el("h3", "Què pot canviar la decisió"), el("p", item.criteri));
+  body.append(el("h3", "Com actuar al centre"), el("p", item.pas));
+  if (item.exemple) body.append(el("h3", "Exemple"), el("p", item.exemple));
   if (item.related) {
     const source = byId.get(item.related);
     body.append(link(`Consulteu ${source.id} - ${source.nom}`, `#fitxa=${source.id}`));
@@ -78,7 +86,7 @@ function card(item) {
 function render() {
   const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
   const shown = rows[view].filter(item => {
-    const index = normalize([item.nom, item.resum, item.id, item.related, item.pas, temes[item.tema][0]].join(" "));
+    const index = normalize([item.nom, item.resum, item.id, item.related, item.pas, item.criteri, item.exemple, ...(item.matisos || []), temes[item.tema][0]].join(" "));
     return (!theme.value || theme.value === item.tema) && words.every(word => index.includes(word));
   });
   const label = prefixes[view][Number(shown.length !== 1)];

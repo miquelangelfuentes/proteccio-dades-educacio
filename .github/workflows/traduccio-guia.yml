@@ -1,0 +1,79 @@
+name: Genera la traducció catalana de la guia
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/traduccio-guia.yml'
+      - 'assets/guia-aepd-text.js'
+permissions:
+  contents: write
+jobs:
+  tradueix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y apertium-spa-cat
+      - name: Traducció i verificació estructural
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, html, re
+          from html.parser import HTMLParser
+          source = pathlib.Path('assets/guia-aepd-text.js').read_text(encoding='utf-8')
+          items = json.loads(source[source.index('[{'):source.rindex(']')+1])
+          strings = []
+          for item in items:
+              strings.append(item['titol'])
+              strings.extend(b[2] for b in item['blocs'])
+          # Mantén les adreces web intactes i els identificadors fora del traductor.
+          urls = []
+          def protect(match):
+              urls.append(match.group())
+              return 'https://example.invalid/ZXQURL' + str(len(urls)-1) + 'ZXQ'
+          safe = [re.sub(r'https?://[^\s<>]+', protect, s) for s in strings]
+          doc = ''.join('<p id="s%d">%s</p>\n' % (i, html.escape(s)) for i,s in enumerate(safe))
+          out = subprocess.run(['apertium','-u','-f','html','spa-cat'],input=doc,text=True,capture_output=True,check=True).stdout
+          class Parser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.current = None
+                  self.values = {}
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'p':
+                      ident = dict(attrs).get('id','')
+                      if re.fullmatch(r's\d+', ident):
+                          self.current = int(ident[1:])
+                          self.values[self.current] = ''
+              def handle_data(self,data):
+                  if self.current is not None:
+                      self.values[self.current] += data
+              def handle_endtag(self,tag):
+                  if tag == 'p':
+                      self.current = None
+          parser=Parser()
+          parser.feed(out)
+          assert set(parser.values) == set(range(len(strings))), 'Nombre de blocs incorrecte'
+          def restore(s):
+              s = re.sub(r'https://example\.invalid/ZXQURL(\d+)ZXQ',lambda m: urls[int(m.group(1))],s.strip(),flags=re.I)
+              assert 'example.invalid' not in s, 'URL no restaurada'
+              return s
+          translated = [restore(parser.values[i]) for i in range(len(strings))]
+          assert all(translated), 'Hi ha blocs buits'
+          assert len(translated) == len(strings)
+          it = iter(translated)
+          for item in items:
+              item['titol'] = next(it)
+              for b in item['blocs']:
+                  b[2] = next(it)
+          target = pathlib.Path('assets/guia-aepd-text-ca.js')
+          target.write_text('/* Traducció automàtica no oficial amb Apertium, pendent de revisió lingüística i jurídica. */\nconst apartatsGuiaCa = ' + json.dumps(items,ensure_ascii=False,separators=(',',':')) + ';\n',encoding='utf-8')
+          print(f'{len(items)} apartats i {len(strings)-len(items)} blocs de text.')
+          PY
+      - name: Desa la traducció
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/guia-aepd-text-ca.js
+          git diff --cached --quiet || (git commit -m "Genera la traducció catalana no oficial de l’AEPD" && git push)

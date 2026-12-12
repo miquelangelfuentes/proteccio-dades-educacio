@@ -22,7 +22,7 @@ La cerca i els filtres s’executen al navegador. No s’incorporen comptes, emm
 
 ## Autoria i llicències
 
-Font principal: [guia original de l’AEPD, novembre de 2026](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf). Síntesi i codi del projecte sota [MIT](LICENSE.txt). Inter, de Rasmus Andersson, sota [SIL OFL 1.1](fonts/OFL.txt).
+Font principal: [guia original de l’AEPD, novembre de 2026](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf). Codi propi sota [GNU GPL v3](LICENSE.txt) (GPL-3.0-only). La síntesi pròpia manté la llicència [MIT](LICENSE-MIT-previous.txt). Les versions anteriors sota MIT mantenen els permisos concedits. Vegeu [l’abast de la llicència](LICENSE-SCOPE.md). Inter, de Rasmus Andersson, sota [SIL OFL 1.1](fonts/OFL.txt).
 
 S’ha utilitzat IA per redactar la síntesi i implementar el web. S’han contrastat els apartats amb la guia i s’han consultat fonts oficials catalanes.
 

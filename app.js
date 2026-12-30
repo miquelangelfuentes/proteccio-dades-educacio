@@ -175,3 +175,84 @@ views.addEventListener("change", event => {
 window.addEventListener("hashchange", navigate);
 render();
 navigate();
+
+
+// Cerca global
+;(() => {
+  const main = document.querySelector('main');
+  if (!main) return;
+  const host = document.createElement('div');
+  host.style.cssText = 'grid-column:1/-1;width:100%;margin:1rem auto;max-width:70rem';
+  const root = host.attachShadow({mode:'open'});
+  root.innerHTML = `<style>
+    @media print { :host {display:none!important} }
+    form{display:flex;align-items:center;border:1px solid currentColor;border-radius:.75rem;padding:0 .9rem;gap:.7rem}
+    input,button{background:transparent;color:inherit;font:inherit;border:none;min-height:46px}
+    input{flex:1;min-width:0;width:100%;font-size:1rem}
+    input::placeholder{color:inherit;opacity:.8}
+    button{cursor:pointer}form:focus-within{outline:2px solid currentColor;outline-offset:2px}
+    input:focus{outline:none}
+    section{max-height:50vh;overflow:auto}
+    a,button.result{display:block;text-align:left;width:100%;box-sizing:border-box;color:inherit;text-decoration:none;padding:.75rem;border-bottom:1px solid #8886}
+    :is(a,button):hover strong{text-decoration:underline}
+    small{display:block;overflow-wrap:anywhere;line-height:1.5}
+    output:not(:empty){display:block;padding:.6rem;font-size:.9rem}
+  </style><form role="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+  <input type="search" aria-label="Cerca a tot el catàleg" placeholder="Cerca a tot el catàleg…" autocomplete="off"></form>
+  <output aria-live="polite"></output><section aria-label="Resultats"></section>`;
+  main.prepend(host);
+  const input = root.querySelector('input'), status = root.querySelector('output'), list = root.querySelector('section');
+  const norm = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/’/g,"'");
+  const data = [];
+  function add(title, body, target) {
+    body = body.replace(/\s+/g,' ').trim();
+    data.push({title,body,target,key:norm(title+' '+body)});
+  }
+  let pending = false, failed = false;
+  function prepare() {}
+  function glossary(term) {
+    reset();
+    view = 'glossari';
+    get('views').querySelector('[value="glossari"]').checked = true;
+    get('query').value = term;
+    refresh();
+    results.tabIndex = -1;
+    results.focus();
+    results.scrollIntoView({block:'center'});
+  }
+  for (const [type,items] of Object.entries(rows)) for (const x of items)
+    add(prefixes[type][0]+' · '+(x.id || '')+' '+x.nom, [x.resum,x.pas,x.criteri,x.related,temes[x.tema][0],...(x.apartats||[]),...(x.matisos||[])].join(' '),
+      type==='glossari' ? () => glossary(x.nom) : '#fitxa='+x.id);
+  function search() {
+    list.replaceChildren();
+    const q = norm(input.value.trim());
+    if (!q) { status.textContent = ''; return; }
+    prepare();
+    const words = q.split(/\s+/);
+    const hits = data.filter(x => words.every(w => x.key.includes(w)))
+      .sort((a,b) => Number(norm(b.title).includes(q))-Number(norm(a.title).includes(q)));
+    status.textContent = pending ? 'Cercant…' : (hits.length === 1 ? '1 resultat' : hits.length ? hits.length+' resultats' : 'Cap resultat. Proveu altres paraules.') + (failed ? ' No s’han pogut consultar totes les pàgines.' : '');
+    for (const {title,body,target} of hits) {
+      const link = document.createElement(typeof target === 'string' ? 'a' : 'button');
+      if (typeof target === 'string') link.href = target;
+      link.className = 'result';
+      const label = document.createElement('strong'), snippet = document.createElement('small');
+      label.textContent = title;
+      const start = Math.max(0,norm(body).indexOf(words[0])-45);
+      snippet.textContent = (start?'…':'')+body.slice(start,start+155)+(body.length>start+155?'…':'');
+      link.append(label,snippet);
+      link.onclick = e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        input.value = '';
+        search();
+        if (typeof target === 'function') target();
+        else if (target === location.hash) navigate();
+      };
+      list.append(link);
+    }
+    list.scrollTop = 0;
+  }
+  input.oninput = search;
+  root.querySelector('form').onsubmit = e => { e.preventDefault(); list.firstChild?.click(); };
+  root.onkeydown = e => { if(e.key==='Escape'){input.value='';search();input.focus();} };
+})();

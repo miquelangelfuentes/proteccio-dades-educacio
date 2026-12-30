@@ -14,6 +14,19 @@
   <script defer src="assets/glossari-ampliat.js?v=20261209-r6"></script>
   <script defer src="assets/guia-aepd-titols-ca.js?v=r4"></script>
   <script defer src="app.js?v=20261209-r6"></script>
+<style>
+.cover-photo{margin:1.2rem 0 0;min-width:0}
+.cover-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.45rem}
+.cover-photo figcaption{font-size:.8rem;line-height:1.5;margin-top:.4rem;text-align:right}
+.cover-photo a{color:inherit;text-underline-offset:.18em}
+@media(min-width:54rem){
+.cover-layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:clamp(1.6rem,3vw,3rem)}
+.cover-layout h1{font-size:clamp(2.4rem,4.2vw,3.55rem);text-wrap:balance;line-height:1.06}
+.cover-photo{margin:0}
+.cover-photo img{aspect-ratio:4/3}
+}
+@media print{.cover-photo{display:none}.cover-layout{display:block}}
+</style>
 </head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
@@ -27,10 +40,10 @@
     </nav>
   </div></header>
   <main class="wrap" id="contingut" tabindex="-1">
-    <section class="intro" aria-labelledby="titular">
+    <section class="intro cover-layout" aria-labelledby="titular"><div>
       <h1 id="titular">Protecció de dades en l’àmbit educatiu</h1>
       <p>El catàleg conté 112 fitxes per resoldre dubtes sobre protecció de dades als centres educatius. Cada fitxa inclou una orientació pràctica, un exemple fictici i un cas pràctic vinculat, amb enllaços a la <a href="guia-original.html">guia íntegra de l’AEPD</a>, publicada el novembre de 2026. A la pàgina de <a href="correspondencies.html">correspondències a Catalunya</a> trobareu les pautes de l’APDCAT i la documentació aplicable als centres catalans.</p>
-    </section>
+    </div><figure class="cover-photo"><img src="https://images.unsplash.com/photo-1576297185621-93ed9df5ca9a?w=960&amp;q=80" alt="Cadenat en una porta blava" referrerpolicy="no-referrer" fetchpriority="high"><figcaption>Foto de <a href="https://unsplash.com/photos/blue-padlock-5tmItJfHkIc">Maxim Zhgulev</a> · <a href="https://unsplash.com/license" lang="en">Unsplash</a></figcaption></figure></section>
     <section class="consultes-rapides" aria-labelledby="consultes-titol">
       <h2 id="consultes-titol">Consultes habituals al centre</h2>
       <ul>

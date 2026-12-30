@@ -341,7 +341,10 @@ document.addEventListener('DOMContentLoaded', () => {
   links.className = 'home-links';
   links.innerHTML = '<a href="#frequent">Consultes habituals</a>';
   const back = document.createElement('a');
-  back.href = location.pathname;
+  topics.id = 'categories';
+  topics.tabIndex = -1;
+  topics.style.scrollMarginTop = '16px';
+  back.href = location.pathname + '#categories';
   back.className = 'return-home';
   back.textContent = 'Torna a les categories';
   const bottomBack = back.cloneNode(true);
@@ -387,6 +390,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   function route(){
+    if (location.hash === '#categories') {
+      show('home');
+      requestAnimationFrame(() => {
+        if (location.hash !== '#categories') return;
+        topics.focus({preventScroll:true});
+        topics.scrollIntoView({block:'start',behavior:'instant'});
+      });
+      return;
+    }
     const hash=location.hash;
     if(/^#(presentacio|credits|context|frequent|titular)/.test(hash)) return show('info');
     if(hash.startsWith('#fitxa=') || new URLSearchParams(location.search).has('vista')){

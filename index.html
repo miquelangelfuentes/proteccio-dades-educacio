@@ -13,9 +13,41 @@
   <script defer src="assets/situacions-ampliades.js?v=20261209-r6b"></script>
   <script defer src="assets/glossari-ampliat.js?v=20261209-r6"></script>
   <script defer src="assets/guia-aepd-titols-ca.js?v=r4"></script>
-  <script defer src="app.js?v=20261209-r6"></script>
+  <script defer src="app.js?v=categories-8"></script>
 <style>@media print{.cover-photo{display:none}}</style>
-</head>
+<style>
+@media screen{
+.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.topic-title{font-size:1.25rem;margin:0 0 12px;color:var(--ink)}
+.topic-list button,.catalog-pages button{display:flex;align-items:center;text-align:left;gap:12px;border:1px solid var(--card-border);border-radius:10px;padding:12px 16px;background:var(--paper);color:var(--ink);line-height:1.35;font-family:inherit;font-weight:600;font-size:1rem;cursor:pointer;min-height:48px}
+.topic-list svg,.module-card svg{color:var(--primary);flex:none}
+.topic-list button[aria-pressed=true],.catalog-pages button[aria-current=page]{background:var(--primary);border-color:var(--primary);color:var(--on-primary,#fff)}
+.topic-list button[aria-pressed=true] svg{color:inherit}
+:is(.topic-list,.catalog-pages) button:not(:disabled):hover{border-color:var(--primary);text-decoration:underline}
+.catalog-pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:22px 0}
+.catalog-pages button{justify-content:center;min-width:40px;min-height:40px;padding:8px;font-size:.92rem;border-radius:8px}
+.catalog-pages button:disabled{opacity:.55;cursor:default}
+.catalog-pages[hidden],.module-card[hidden]{display:none!important}
+body #entries:has(>.entry),body .module-grid,body #entries .glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body #entries .glossary{margin:0;grid-column:1/-1}
+.glossary>div{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;overflow-wrap:anywhere}
+body .glossary>div dt,body .glossary>div dd{margin:0;border:0;padding:0}
+body .glossary>div dd{margin-top:8px}
+body .module-grid .module-card{align-items:flex-start}
+.module-card svg{margin-top:3px}
+#entries,.module-grid,#views{scroll-margin-top:16px}
+@media(max-width:62rem) and (min-width:50.01rem){body .library{grid-template-columns:14rem minmax(0,1fr);gap:16px}}
+@media(max-width:40rem){
+body #entries:has(>.entry),body .module-grid,body #entries .glossary{grid-template-columns:minmax(0,1fr);gap:12px}
+.topic-list{gap:8px;margin-bottom:16px}
+.topic-list button{font-size:.875rem;gap:8px;padding:10px;overflow-wrap:anywhere}
+.topic-list svg{width:18px}
+.catalog-pages{gap:4px}
+.catalog-pages button{min-width:34px;padding:6px;font-size:.85rem}
+}
+@media(max-width:21rem){.topic-list{grid-template-columns:1fr}}
+}
+</style></head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
   <header class="masthead"><div class="wrap bar">
@@ -171,5 +203,89 @@ document.addEventListener('DOMContentLoaded', () => {
   if(location.search.includes('vista=')) restore();
   window.addEventListener('popstate', restore);
 });</script>
-</body>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.querySelector('#entries');
+  const pages = document.createElement('nav');
+  pages.className = 'catalog-pages';
+  pages.setAttribute('aria-label','Paginació');
+  box.after(pages);
+  function draw(current,max) {
+    pages.replaceChildren();
+    pages.hidden = max < 2;
+    if (pages.hidden) return;
+    function add(label,n,selected=false) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      if (typeof label === 'number') b.setAttribute('aria-label','Pàgina '+label+' de '+max);
+      if (selected) b.setAttribute('aria-current','page');
+      b.disabled = n<1 || n>max;
+      b.onclick = () => {
+        if (selected) return;
+        go(n);
+        box.tabIndex = -1;
+        box.focus({preventScroll:true});
+        box.scrollIntoView({block:'start'});
+      };
+      pages.append(b);
+    }
+    add('Anterior',current-1);
+    const start = Math.max(1,Math.min(current-1,max-2));
+    for(let n=start;n<=Math.min(max,start+2);n++) add(n,n,current===n);
+    add('Següent',current+1);
+  }
+  const paths = {"cat":"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z","book":"M12 7Q8 4 2 5v14q6-1 10 2 4-3 10-2V5q-6-1-10 2v14","file":"M5 2h10l5 5v15H5z M14 2v6h6 M9 12h7 M9 16h7","msg":"M3 3h18v14H8l-5 4z M7 8h10 M7 12h6","shield":"M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M8 12l3 3 5-6","link":"M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2","screen":"M2 4h20v13H2z M12 17v4 M7 21h10","photo":"M3 3h18v18H3z M3 18l6-6 4 4 3-3 5 5 M16 8h.1","chip":"M5 5h14v14H5z M9 9h6v6H9z M9 2v3 M15 2v3 M9 19v3 M15 19v3 M2 9h3 M2 15h3 M19 9h3 M19 15h3","scale":"M12 3v18 M7 21h10 M3 6h18 M5 6l-4 9q4 4 8 0z M19 6l-4 9q4 4 8 0z"};
+  function icon(key) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    for(const [name,value] of Object.entries({width:22,height:22,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.9,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})) svg.setAttribute(name,value);
+    const p = document.createElementNS(svg.namespaceURI,'path');
+    p.setAttribute('d',paths[key]);
+    svg.append(p);
+    return svg;
+  }
+  const topics = document.createElement('div');
+  topics.className = 'topic-list';
+  topics.setAttribute('role','group');
+  topics.setAttribute('aria-label','Temes');
+  function topic(title,key,value) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.value = value;
+    b.append(icon(key),document.createTextNode(title));
+    b.onclick = () => choose(value);
+    topics.append(b);
+  }
+  function mark(value){
+    for(const b of topics.children) b.setAttribute('aria-pressed',String(b.value===value));
+  }
+  const select = document.getElementById('theme');
+  const tabs = document.getElementById('views');
+  const heading = document.createElement('h2');
+  heading.textContent = 'Temes';
+  heading.className = 'topic-title';
+  tabs.before(heading,topics);
+  const keys = ["cat","book","shield","file","photo","link","screen","chip","msg","scale"];
+  [...select.options].forEach((o,j)=>topic(o.textContent, keys[j] || 'book',o.value));
+  function choose(value) {
+    
+    select.value = value;
+    select.dispatchEvent(new Event('input',{bubbles:true}));
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+    tabs.scrollIntoView({block:'start'});
+    tabs.querySelector(':checked').focus({preventScroll:true});
+  }
+  function sync() {
+    mark(select.value);
+    
+  }
+  function go(n) { render(n); }
+  box.addEventListener('catalog-page', e => {
+    draw(e.detail.current,e.detail.max);
+    sync();
+  });
+  draw(Number(box.dataset.current),Number(box.dataset.pages));
+  sync();
+});
+</script></body>
 </html>

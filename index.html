@@ -6,7 +6,7 @@
   <meta name="description" content="Fitxes en català sobre protecció de dades en centres educatius, amb casos i fonts oficials.">
   <title>Protecció de dades en l’àmbit educatiu</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=footer-2">
+  <link rel="stylesheet" href="style.css?v=aula-2">
   <script defer src="assets/fitxes.js?v=20261209-r4"></script>
   <script defer src="assets/fitxes-ampliades.js?v=20261209-r6"></script>
   <script defer src="assets/situacions.js?v=20261209-r6"></script>
@@ -14,19 +14,7 @@
   <script defer src="assets/glossari-ampliat.js?v=20261209-r6"></script>
   <script defer src="assets/guia-aepd-titols-ca.js?v=r4"></script>
   <script defer src="app.js?v=20261209-r6"></script>
-<style>
-.cover-photo{margin:1.2rem 0 0;min-width:0}
-.cover-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.45rem}
-.cover-photo figcaption{font-size:.8rem;line-height:1.5;margin-top:.4rem;text-align:right}
-.cover-photo a{color:inherit;text-underline-offset:.18em}
-@media(min-width:54rem){
-.cover-layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:clamp(1.6rem,3vw,3rem)}
-.cover-layout h1{font-size:clamp(2.4rem,4.2vw,3.55rem);text-wrap:balance;line-height:1.06}
-.cover-photo{margin:0}
-.cover-photo img{aspect-ratio:4/3}
-}
-@media print{.cover-photo{display:none}.cover-layout{display:block}}
-</style>
+<style>@media print{.cover-photo{display:none}}</style>
 </head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
@@ -42,24 +30,24 @@
   <main class="wrap" id="contingut" tabindex="-1">
     <section class="intro cover-layout" aria-labelledby="titular"><div>
       <h1 id="titular">Protecció de dades en l’àmbit educatiu</h1>
-      <p>El catàleg conté 112 fitxes per resoldre dubtes sobre protecció de dades als centres educatius. Cada fitxa inclou una orientació pràctica, un exemple fictici i un cas pràctic vinculat, amb enllaços a la <a href="guia-original.html">guia íntegra de l’AEPD</a>, publicada el novembre de 2026. A la pàgina de <a href="correspondencies.html">correspondències a Catalunya</a> trobareu les pautes de l’APDCAT i la documentació aplicable als centres catalans.</p>
+      <p>Consulteu 112 fitxes sobre protecció de dades als centres educatius. Cada fitxa inclou una orientació, un exemple fictici i un cas pràctic.</p><p>Accediu a la <a href="guia-original.html">guia íntegra de l’AEPD</a> (novembre de 2026) o consulteu les <a href="correspondencies.html">pautes de l’APDCAT i la documentació aplicable a Catalunya</a>.</p>
     </div><figure class="cover-photo"><img src="https://images.unsplash.com/photo-1576297185621-93ed9df5ca9a?w=960&amp;q=80" alt="Cadenat en una porta blava" referrerpolicy="no-referrer" fetchpriority="high"><figcaption>Foto de <a href="https://unsplash.com/photos/blue-padlock-5tmItJfHkIc">Maxim Zhgulev</a> · <a href="https://unsplash.com/license" lang="en">Unsplash</a></figcaption></figure></section>
     <section class="consultes-rapides" aria-labelledby="consultes-titol">
-      <h2 id="consultes-titol">Consultes habituals al centre</h2>
+      <details id="frequent"><summary id="consultes-titol">Consultes habituals al centre</summary>
       <ul>
         <li><a href="#fitxa=SEG-02">Hem detectat una bretxa</a></li>
         <li><a href="#fitxa=ACC-02">Una família demana informació</a></li>
         <li><a href="#fitxa=IMG-01">Volem publicar una gravació</a></li>
         <li><a href="#fitxa=DIG-01">Volem fer servir una aplicació</a></li>
         <li><a href="#fitxa=IA-02">Volem fer servir IA per corregir</a></li>
-      </ul>
+      </ul></details>
     </section>
     <section id="cataleg" aria-labelledby="cataleg-titol">
       <h2 id="cataleg-titol" class="sr-only">Catàleg</h2>
       <fieldset id="views" class="views">
         <legend class="sr-only">Tipus de recurs</legend>
         <label><input type="radio" name="vista" value="fitxes" checked><span>Fitxes (112)</span></label>
-        <label><input type="radio" name="vista" value="casos"><span>Casos pràctics (112)</span></label>
+        <label><input type="radio" name="vista" value="casos"><span>Casos (112)</span></label>
         <label><input type="radio" name="vista" value="glossari"><span>Glossari (74)</span></label>
       </fieldset>
       <div class="library">
@@ -67,7 +55,7 @@
           <h3 id="filtres-titol">Filtres</h3>
           <form id="filters" role="search" aria-label="Cerca de recursos">
             <div id="field-query" class="filter-field">
-              <label for="query">Cerca per mot, tema o codi</label>
+              <label for="query">Cerca al catàleg</label>
               <input id="query" type="search" placeholder="p. ex., consentiment" autocomplete="off">
             </div>
             <div id="field-theme" class="filter-field">
@@ -99,5 +87,89 @@
     </section>
   </main>
   <footer><div class="wrap footer"><span>Protecció de dades en l’àmbit educatiu</span> <span class="footer-links"><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">Codi: GNU GPL v3</a> <span class="footer-separator" aria-hidden="true">|</span> <a href="https://github.com/miquelangelfuentes/proteccio-dades-educacio" target="_blank" rel="noopener noreferrer">Codi obert</a></span> <a href="#contingut">Torneu a dalt <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg></a></div></footer>
+<script>
+if(matchMedia("(min-width:48rem)").matches) document.getElementById("frequent").open=true;
+;(() => {
+  const bar = document.querySelector('header .bar');
+  const nav = document.querySelector('header nav');
+  if (!bar || !nav) return;
+  const guide = nav.classList.contains('module-nav');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'nav-trigger';
+  nav.id ||= 'main-menu';
+  toggle.setAttribute('aria-controls', nav.id);
+  toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>' + (guide ? 'Apartats' : 'Menú');
+  if (guide) bar.querySelector('.menu-actions').prepend(toggle);
+  else nav.before(toggle);
+  bar.classList.add('nav-ready');
+  const mobile = matchMedia(guide ? '(max-width:74rem)' : '(max-width:60rem)');
+  function expand(open) {
+    nav.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.onclick = () => expand(nav.hidden);
+  nav.addEventListener('click', e => {
+    if (mobile.matches && e.target.closest('a,button')) {
+      if(e.target.closest('button')) toggle.focus();
+      expand(false);
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key==='Escape' && mobile.matches && !nav.hidden) { expand(false); toggle.focus(); }
+  });
+  mobile.addEventListener('change', () => expand(!mobile.matches));
+  expand(!mobile.matches);
+})();
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('filters');
+  const tabs = document.getElementById('views');
+  if (!form || !tabs) return;
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.id = 'show-filters';
+  form.prepend(more);
+  const fields = [...form.querySelectorAll('select')];
+  function compact(closed) {
+    form.classList.toggle('compact', closed);
+    more.setAttribute('aria-expanded', String(!closed));
+    const n = fields.filter(x => x.value && !x.closest('[hidden]')).length;
+    more.textContent = closed ? 'Filtres'+(n?' ('+n+')':'') : 'Amaga';
+  }
+  compact(true);
+  more.onclick = () => compact(!form.classList.contains('compact'));
+  const radios = [...tabs.querySelectorAll('input')];
+  function save(push) {
+    const url = new URL(location.href);
+    url.searchParams.set('vista', radios.find(x => x.checked).value);
+    for(const field of fields) {
+      if (field.value) url.searchParams.set(field.id, field.value);
+      else url.searchParams.delete(field.id);
+    }
+    history[push ? 'pushState' : 'replaceState'](null, '', url);
+    compact(form.classList.contains('compact'));
+  }
+  let restoring = false;
+  function restore() {
+    if(location.hash.startsWith('#fitxa=')) return;
+    restoring = true;
+    const params = new URLSearchParams(location.search);
+    const radio = radios.find(x => x.value===params.get('vista')) || radios[0];
+    radio.checked = true;
+    radio.dispatchEvent(new Event('change',{bubbles:true}));
+    for(const field of fields) {
+      const value = params.get(field.id);
+      field.value = [...field.options].some(o=>o.value===value) ? value : '';
+    }
+    form.dispatchEvent(new Event('input',{bubbles:true}));
+    compact(true);
+    restoring = false;
+  }
+  tabs.addEventListener('change', () => { if (!restoring) save(true); });
+  form.addEventListener('change', e => { if(e.target.matches('select')) save(true); });
+  form.addEventListener('reset', () => save(false));
+  if(location.search.includes('vista=')) restore();
+  window.addEventListener('popstate', restore);
+});</script>
 </body>
 </html>

@@ -90,6 +90,11 @@ body #entries:has(>.entry),body .module-grid,body #entries .glossary{grid-templa
   line-height:1.35;
 }
 .topic-home .topic-list button>span {min-width:0;text-align:left}
+</style><style>
+.topic-home .topic-list button>span {display:flex;flex-direction:column;align-self:stretch;flex:1}
+.topic-home .topic-list .topic-description {display:block;margin:6px 0 10px;color:var(--muted);font-size:.94rem;line-height:1.45;font-weight:400}
+.topic-home .topic-list .topic-count {margin-top:auto}
+@media(max-width:40rem){.topic-home .topic-list button{padding:12px}.topic-home .topic-list .topic-description{font-size:.875rem;line-height:1.4}}
 </style></head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
@@ -291,6 +296,18 @@ document.addEventListener('DOMContentLoaded', () => {
   topics.className = 'topic-list';
   topics.setAttribute('role','group');
   topics.setAttribute('aria-label','Temes');
+  const topicDescriptions = {
+    "": "Orientacions i casos pràctics sobre les dades que gestiona el centre.",
+    "base": "Què és una dada personal i qui se’n fa responsable.",
+    "seguretat": "Mesures per prevenir incidents i actuar davant una filtració.",
+    "recollida": "Quines dades es demanen a la matrícula, a les enquestes i a l’aula.",
+    "imatge": "Quan es poden fer i compartir fotos, vídeos i enregistraments de veu.",
+    "acces": "Criteris per publicar llistes, premis i ajuts i decidir qui hi té accés.",
+    "digital": "Què cal revisar abans de triar una aplicació o una plataforma educativa.",
+    "ia": "Riscos de compartir treballs de l’alumnat amb IA o fer-la servir per qualificar.",
+    "comunitat": "Com gestionen els contactes i les comunicacions l’AFA i el personal del centre.",
+    "drets": "Com respondre a peticions d’accés, rectificació o supressió de dades."
+};
   function topic(title,key,value) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -300,7 +317,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const count = document.createElement('small');
     count.className = 'topic-count';
     count.textContent = total + (total === 1 ? ' fitxa' : ' fitxes');
-    label.append(document.createTextNode(title),count);
+    const description = document.createElement('span');
+    description.className = 'topic-description';
+    description.textContent = topicDescriptions[value] || '';
+    label.append(document.createTextNode(title),description,count);
     b.append(icon(key),label);
     b.onclick = () => choose(value);
     topics.append(b);

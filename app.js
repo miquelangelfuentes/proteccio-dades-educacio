@@ -111,7 +111,17 @@ function card(item) {
   return entry;
 }
 
-function render() {
+function render(requested = 1, targetId = '') {
+  function pageOf(items) {
+    const size = 8;
+    const max = Math.max(1, Math.ceil(items.length / size));
+    const index = targetId ? items.findIndex(row => row.id === targetId) : -1;
+    const current = index < 0 ? Math.max(1, Math.min(requested,max)) : Math.floor(index / size) + 1;
+    results.dataset.current = current;
+    results.dataset.pages = max;
+    results.dispatchEvent(new CustomEvent('catalog-page',{detail:{current,max}}));
+    return items.slice((current-1)*size,current*size);
+  }
   const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
   const shown = rows[view].filter(item => {
     const index = normalize([item.nom, item.resum, item.id, item.related, item.pas, item.criteri, item.exemple, ...(item.apartats || []), ...(item.matisos || []), temes[item.tema][0]].join(" "));
@@ -123,14 +133,16 @@ function render() {
   if (view === "glossari") {
     const list = el("dl", "", "glossary");
     const sort = new Intl.Collator("ca");
-    for (const item of shown.sort((a, b) => sort.compare(a.nom, b.nom))) {
+    for (const item of pageOf(shown.sort((a, b) => sort.compare(a.nom, b.nom)))) {
       const description = el("dd", item.resum + " ");
       description.append(link(`Fitxa ${item.related}: ${byId.get(item.related).nom}`, `#fitxa=${item.related}`));
-      list.append(el("dt", item.nom), description);
+      const pair = document.createElement("div");
+      pair.append(el("dt", item.nom), description);
+      list.append(pair);
     }
     results.replaceChildren(list);
   } else {
-    results.replaceChildren(...shown.map(card));
+    results.replaceChildren(...pageOf(shown).map(card));
   }
 }
 
@@ -147,7 +159,7 @@ function navigate() {
   view = targetView;
   views.querySelector(`[value="${view}"]`).checked = true;
   reset();
-  render();
+  render(1, id);
   const entry = get(id);
   entry.open = true;
   entry.querySelector("summary").focus();

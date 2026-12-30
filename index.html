@@ -79,7 +79,18 @@ body #entries:has(>.entry),body .module-grid,body #entries .glossary{grid-templa
 .topic-home .topic-list button:after{display:none}
 }
 }
-</style><style>@media screen{.topic-home:not(.show-results) #cataleg,.topic-home:not(.show-results) #contingut>.section{padding-top:0}}</style></head>
+</style><style>@media screen{.topic-home:not(.show-results) #cataleg,.topic-home:not(.show-results) #contingut>.section{padding-top:0}}</style><style>
+.topic-home .topic-list .topic-count {
+  display:block;
+  margin-top:4px;
+  color:var(--primary);
+  font-size:.875rem;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  line-height:1.35;
+}
+.topic-home .topic-list button>span {min-width:0;text-align:left}
+</style></head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
   <header class="masthead"><div class="wrap bar">
@@ -284,7 +295,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const b = document.createElement('button');
     b.type = 'button';
     b.value = value;
-    b.append(icon(key),document.createTextNode(title));
+    const total = rows.fitxes.filter(item => !value || item.tema === value).length;
+    const label = document.createElement('span');
+    const count = document.createElement('small');
+    count.className = 'topic-count';
+    count.textContent = total + (total === 1 ? ' fitxa' : ' fitxes');
+    label.append(document.createTextNode(title),count);
+    b.append(icon(key),label);
     b.onclick = () => choose(value);
     topics.append(b);
   }

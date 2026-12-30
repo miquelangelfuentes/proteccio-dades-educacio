@@ -50,7 +50,8 @@ body #entries:has(>.entry),body .module-grid,body #entries .glossary{grid-templa
 </style><script>document.documentElement.classList.add('topic-home')</script>
 <style>
 @media screen {
-.topic-home:not(.show-info) main>.cover-layout,.topic-home:not(.show-info) main>.hero,
+.topic-home.show-results main>.cover-layout,.topic-home.show-results main>.hero,
+.topic-home:not(.show-results) .landing-title,.home-links:empty,
 .topic-home:not(.show-info) main>.reading,.topic-home:not(.show-info) main>.consultes-rapides,
 .topic-home:not(.show-results) :is(#views,.library,.module-grid,.catalog-pages,.guide-tools),
 .topic-home.show-results .topic-list,.topic-home.show-info main>#cataleg,
@@ -78,7 +79,7 @@ body #entries:has(>.entry),body .module-grid,body #entries .glossary{grid-templa
 .topic-home .topic-list button:after{display:none}
 }
 }
-</style></head>
+</style><style>@media screen{.topic-home:not(.show-results) #cataleg,.topic-home:not(.show-results) #contingut>.section{padding-top:0}}</style></head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
   <header class="masthead"><div class="wrap bar">
@@ -296,10 +297,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
   const title = document.createElement('h1');
   title.className = 'landing-title';
-  const original = document.querySelector('main h1');
+
   const links = document.createElement('div');
   links.className = 'home-links';
-  links.innerHTML = '<a href="#presentacio">Presentació</a><a href="#frequent">Consultes habituals</a>';
+  links.innerHTML = '<a href="#frequent">Consultes habituals</a>';
   const back = document.createElement('a');
   back.href = location.pathname;
   back.className = 'return-home';
@@ -310,11 +311,11 @@ document.addEventListener('DOMContentLoaded', () => {
   intro.before(infoBack);
   topics.before(back,title);
   topics.after(links);
-  const titleText = original.textContent;
+
   function show(mode) {
     root.classList.toggle('show-info',mode==='info');
     root.classList.toggle('show-results',mode==='results');
-    if(mode==='home') title.textContent=titleText;
+
     if(mode==='info') {
       const anchor=document.getElementById(location.hash.slice(1));
       if(anchor) requestAnimationFrame(()=>anchor.scrollIntoView());

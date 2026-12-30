@@ -47,6 +47,37 @@ body #entries:has(>.entry),body .module-grid,body #entries .glossary{grid-templa
 }
 @media(max-width:21rem){.topic-list{grid-template-columns:1fr}}
 }
+</style><script>document.documentElement.classList.add('topic-home')</script>
+<style>
+@media screen {
+.topic-home:not(.show-info) main>.cover-layout,.topic-home:not(.show-info) main>.hero,
+.topic-home:not(.show-info) main>.reading,.topic-home:not(.show-info) main>.consultes-rapides,
+.topic-home:not(.show-results) :is(#views,.library,.module-grid,.catalog-pages,.guide-tools),
+.topic-home.show-results .topic-list,.topic-home.show-info main>#cataleg,
+.topic-home.show-info main>.section,.topic-home.show-results .home-links,
+.topic-home.show-info .home-links,.topic-home:not(.show-results):not(.show-info) .return-home,
+.topic-home:not(.show-info) .info-return{display:none!important}
+.topic-home .landing-title{font:800 clamp(1.9rem,4vw,3rem)/1.12 "Segoe UI",system-ui,sans-serif;letter-spacing:-.04em;margin:0 0 24px;color:var(--ink);text-wrap:balance}
+.topic-home #cataleg,.topic-home #contingut>.section{padding-block:clamp(24px,4vw,48px)}
+.topic-home .topic-list{gap:16px;margin:0}
+.topic-home .topic-list button{min-height:88px;font-size:1.12rem;padding:16px 20px;gap:16px}
+.topic-home .topic-list button svg{width:26px;height:26px}
+.topic-home .topic-list button:after{content:"";margin-left:auto;width:8px;height:8px;flex:none;border-top:2px solid var(--primary);border-right:2px solid var(--primary);transform:rotate(45deg)}
+.topic-home .topic-list button:hover{background:var(--soft);text-decoration:none}
+.home-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px}
+.home-links a,.return-home,.info-return{font-weight:600;color:var(--primary);text-underline-offset:4px}
+.return-home,.info-return{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px}
+.info-return{margin:24px 0 0}
+.guide-tools{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+.guide-tools label{flex:1 1 14rem;font-weight:600}
+.guide-tools :is(input,select){display:block;width:100%;margin-top:4px;color:var(--ink);background:var(--paper);font:inherit;font-weight:400;padding:10px;border:1px solid var(--control);border-radius:8px}
+.guide-tools output{flex-basis:100%;color:var(--muted)}
+@media(max-width:40rem){
+.topic-home .topic-list{gap:10px}
+.topic-home .topic-list button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;font-size:1rem;padding:14px;gap:10px}
+.topic-home .topic-list button:after{display:none}
+}
+}
 </style></head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
@@ -256,36 +287,82 @@ document.addEventListener('DOMContentLoaded', () => {
     b.onclick = () => choose(value);
     topics.append(b);
   }
-  function mark(value){
-    for(const b of topics.children) b.setAttribute('aria-pressed',String(b.value===value));
-  }
+
   const select = document.getElementById('theme');
   const tabs = document.getElementById('views');
-  const heading = document.createElement('h2');
-  heading.textContent = 'Temes';
-  heading.className = 'topic-title';
-  tabs.before(heading,topics);
+  tabs.before(topics);
   const keys = ["cat","book","shield","file","photo","link","screen","chip","msg","scale"];
   [...select.options].forEach((o,j)=>topic(o.textContent, keys[j] || 'book',o.value));
+  const root = document.documentElement;
+  const title = document.createElement('h1');
+  title.className = 'landing-title';
+  const original = document.querySelector('main h1');
+  const links = document.createElement('div');
+  links.className = 'home-links';
+  links.innerHTML = '<a href="#presentacio">Presentació</a><a href="#frequent">Consultes habituals</a>';
+  const back = document.createElement('a');
+  back.href = location.pathname;
+  back.className = 'return-home';
+  back.textContent = 'Torna a les categories';
+  const infoBack = back.cloneNode(true);
+  infoBack.className = 'info-return';
+  const intro = document.querySelector('main>.cover-layout,main>.hero');
+  intro.before(infoBack);
+  topics.before(back,title);
+  topics.after(links);
+  const titleText = original.textContent;
+  function show(mode) {
+    root.classList.toggle('show-info',mode==='info');
+    root.classList.toggle('show-results',mode==='results');
+    if(mode==='home') title.textContent=titleText;
+    if(mode==='info') {
+      const anchor=document.getElementById(location.hash.slice(1));
+      if(anchor) requestAnimationFrame(()=>anchor.scrollIntoView());
+      else scrollTo(0,0);
+    }
+  }
   function choose(value) {
-    
-    select.value = value;
-    select.dispatchEvent(new Event('input',{bubbles:true}));
-    select.dispatchEvent(new Event('change',{bubbles:true}));
-    tabs.scrollIntoView({block:'start'});
-    tabs.querySelector(':checked').focus({preventScroll:true});
+    const url = new URL(location.pathname,location.origin);
+    url.searchParams.set('vista',tabs.querySelector('input').value);
+    if(value!=='')url.searchParams.set(select.id,value);
+    location.assign(url.href);
   }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+  document.querySelector('header a[href="#cataleg"]').addEventListener('click',e=>{
+    e.preventDefault();
+    location.assign(location.pathname);
+  });
   function sync() {
-    mark(select.value);
-    
+    const glossary = tabs.querySelector(':checked')?.value==='glossari';
+    title.textContent = glossary && select.closest('[hidden]') ? 'Glossari' : select.selectedOptions[0]?.textContent || 'Recursos';
+    if(glossary && document.getElementById('query').value && !root.classList.contains('show-results')) {
+      const url = new URL(location.pathname,location.origin);
+      url.searchParams.set('vista','glossari');
+      history.pushState(null,'',url);
+      show('results');
+    }
   }
+  function route(){
+    const hash=location.hash;
+    if(/^#(presentacio|credits|context|frequent|titular)/.test(hash)) return show('info');
+    if(hash.startsWith('#fitxa=') || new URLSearchParams(location.search).has('vista')){
+      show('results');
+      sync();
+      if(hash.startsWith('#fitxa=')) requestAnimationFrame(()=>{
+        const item=box.querySelector('details[open] summary');
+        if(item) {item.focus({preventScroll:true});item.scrollIntoView({block:'start'});}
+      });
+    } else show('home');
+  }
+  route();
   function go(n) { render(n); }
   box.addEventListener('catalog-page', e => {
     draw(e.detail.current,e.detail.max);
-    sync();
+    if(root.classList.contains("show-results") || tabs.querySelector(":checked")?.value==="glossari") sync();
   });
   draw(Number(box.dataset.current),Number(box.dataset.pages));
-  sync();
+  if(root.classList.contains("show-results")) sync();
 });
 </script></body>
 </html>
